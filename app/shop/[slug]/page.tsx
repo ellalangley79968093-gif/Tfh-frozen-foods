@@ -41,7 +41,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       </section>
       <footer className="site-footer">
         <div className="footer-top"><Link className="brand brand-footer" href="/"><span className="brand-mark">TFH</span><span className="brand-copy"><strong>THE FARM HOUSE</strong><small>FROZEN FOOD</small></span></Link><p>Fresh. Frozen. Trusted.</p></div>
-        <div className="footer-bottom"><span>Back of NYSC, Kubwa, before Golden Gate, Abuja.</span><a href="https://wa.me/2348128507293">WhatsApp 0812 850 7293</a></div>
+        <div className="footer-bottom"><span>Back of NYSC, Kubwa, before Golden Gate, Abuja.</span><a href="https://wa.link/j21v3l">WhatsApp 0812 850 7293</a></div>
       </footer>
     </main>
   );
