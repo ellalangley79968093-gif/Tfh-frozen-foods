@@ -266,7 +266,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     </section>
     <section className="product-catalogue" aria-label={category.name + " products"}>
       <div className="product-grid">{category.products.map((product,index) => <article className="product-card" key={product.name + product.pack}>
-        <div className="product-visual" role="img" aria-label={product.name}>{product.image ? <img src={product.image} alt={product.name} /> : <span>{product.visual}</span>}<small>TFH FROZEN FOOD</small></div>
+        <div className="product-visual" role="img" aria-label={product.name}>{product.image ? <img src={product.image} alt={product.name} loading="eager" referrerPolicy="no-referrer" /> : <span>{product.visual}</span>}<small>TFH FROZEN FOOD</small></div>
         <div className="product-details"><h2>{product.name}</h2><p className="product-pack">{product.pack}</p><p className="product-price">{product.price}</p>
         <Link className="product-order" href="https://wa.link/d265yg" target="_blank">Enquire on WhatsApp <span>↗</span></Link></div>
       </article>)}</div>
