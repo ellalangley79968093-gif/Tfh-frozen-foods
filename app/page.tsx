@@ -23,7 +23,13 @@ export default function Home() {
     <div className="announcement">❄ QUALITY FROZEN FOOD · PROUDLY SERVING ABUJA ❄</div>
     <header className="site-header">
       <Brand />
-      <nav className="desktop-nav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#about">About us</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></nav>
+      <nav className="desktop-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <details className="nav-shop"><summary>Shop <span>⌄</span></summary><div className="nav-dropdown">
+          <a href="/shop/chicken">Chicken</a><a href="/shop/turkey">Turkey</a><a href="/shop/fish">Fish</a><a href="/shop/seafood">Seafood</a><a href="/shop/sausages">Sausages</a><a href="/shop/goat-meat">Goat Meat</a><a href="/shop/eggs">Eggs</a>
+        </div></details>
+        <a href="#about">About us</a><a href="#contact">Contact us</a><a href="#find-us">Find us</a>
+      </nav>
       <a className="header-cta" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Order on WhatsApp <span>↗</span></a>
     </header>
     <section className="hero">
@@ -35,6 +41,6 @@ export default function Home() {
     <section className="about-band" id="about"><div className="about-emblem">TFH<span>❄</span></div><div><p className="eyebrow">WELCOME TO THE FARM HOUSE</p><h2>Good food. Thoughtfully <em>handled.</em></h2><p>We bring together quality frozen proteins and helpful service to make stocking your kitchen easier. From chicken and turkey to fish, seafood and more, we are here for your everyday cooking needs.</p></div></section>
     <section className="section delivery-section" id="delivery"><div className="section-heading centered"><div><p className="eyebrow">SIMPLE FROM START TO DOOR</p><h2>How ordering <em>works.</em></h2></div><p>Clear steps, so you know what to expect with every order.</p></div><div className="steps-grid">{steps.map(([number,title,description]) => <article className="step-card" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div><p className="delivery-note">Delivery is currently available within Abuja, Nigeria. Delivery charges are separate from product payment.</p></section>
     <section className="contact-band" id="contact"><div><p className="eyebrow">LET'S GET YOUR KITCHEN STOCKED</p><h2>Need a hand with your order?</h2><p>Talk to us on WhatsApp or visit us in Kubwa, Abuja.</p></div><a className="button button-light" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Chat on WhatsApp <span>↗</span></a></section>
-    <footer className="site-footer"><div className="footer-top"><Brand footer /><p>Fresh. Frozen. Trusted.</p></div><div className="footer-details"><div><b>Find us</b><p>Back of NYSC, Kubwa,<br/>before Golden Gate, Abuja, Nigeria.</p></div><div><b>Call or WhatsApp</b><p><a href="tel:+2348128507293">0812 850 7293</a><br/><a href="https://wa.link/d265yg">Chat with us</a></p></div><div><b>Opening hours</b><p>Every day · 9:00am – 8:00pm</p></div><div><b>Follow TFH</b><p><a href="https://instagram.com/tfh_frozenfood" target="_blank" rel="noreferrer">Instagram @tfh_frozenfood</a><br/><a href="https://tiktok.com/@tfh_frozenfood" target="_blank" rel="noreferrer">TikTok @tfh_frozenfood</a><br/><a href="https://facebook.com/tfh_frozenfood" target="_blank" rel="noreferrer">Facebook @tfh_frozenfood</a></p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} The Farm House Frozen Food.</span><span>Fresh. Frozen. Trusted.</span></div></footer>
+    <footer className="site-footer" id="find-us"><div className="footer-top"><Brand footer /><p>Fresh. Frozen. Trusted.</p></div><div className="footer-details"><div><b>Find us</b><p>Back of NYSC, Kubwa,<br/>before Golden Gate, Abuja, Nigeria.</p></div><div><b>Call or WhatsApp</b><p><a href="tel:+2348128507293">0812 850 7293</a><br/><a href="https://wa.link/d265yg">Chat with us</a></p></div><div><b>Opening hours</b><p>Every day · 9:00am – 8:00pm</p></div><div><b>Follow TFH</b><p><a href="https://instagram.com/tfh_frozenfood" target="_blank" rel="noreferrer">Instagram @tfh_frozenfood</a><br/><a href="https://tiktok.com/@tfh_frozenfood" target="_blank" rel="noreferrer">TikTok @tfh_frozenfood</a><br/><a href="https://facebook.com/tfh_frozenfood" target="_blank" rel="noreferrer">Facebook @tfh_frozenfood</a></p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} The Farm House Frozen Food.</span><span>Fresh. Frozen. Trusted.</span></div></footer>
   </main>;
 }
