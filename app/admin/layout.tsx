@@ -9,6 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <p className="admin-nav-label">WORKSPACE</p>
       <nav className="admin-nav">
         <Link href="/admin">▦ <span>Overview</span></Link>
+        <Link href="/admin/accounts">▤ <span>Daily accounts</span></Link>
         <Link href="/admin/products">▣ <span>Products & images</span></Link>
         <Link href="/admin/orders">▤ <span>Orders</span></Link>
         <Link href="/admin/payments">₦ <span>Payments</span></Link>
