@@ -7,8 +7,9 @@ type Category = { id: string; name: string; slug: string };
 type Product = { id: string; name: string; slug: string; description: string | null; price_ngn: number; pack_size: string | null; image_url: string | null; image_path: string | null; stock_quantity: number; is_available: boolean; category_id: string | null };
 const emptyForm = { name:"", category_id:"", price_ngn:"", pack_size:"1kg", description:"", stock_quantity:"0", is_available:true };
 
+const supabase = createSupabaseBrowserClient();
+
 export default function AdminProductsPage() {
-  const supabase = createSupabaseBrowserClient();
   const [products,setProducts] = useState<Product[]>([]);
   const [categories,setCategories] = useState<Category[]>([]);
   const [form,setForm] = useState(emptyForm);
@@ -16,6 +17,7 @@ export default function AdminProductsPage() {
   const [modalOpen,setModalOpen] = useState(false);
   const [file,setFile] = useState<File|null>(null);
   const [preview,setPreview] = useState("");
+  const [existingImagePath,setExistingImagePath] = useState<string|null>(null);
   const [busy,setBusy] = useState(false);
   const [message,setMessage] = useState("");
   const [error,setError] = useState("");
@@ -31,8 +33,8 @@ export default function AdminProductsPage() {
 
   useEffect(()=>{ void load(); },[load]);
 
-  function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setMessage("");setError("");}
-  function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setMessage("");setError("");}
+  function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setExistingImagePath(null);setMessage("");setError("");}
+  function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setExistingImagePath(p.image_path);setMessage("");setError("");}
   function chooseFile(f:File|null){setFile(f);if(f){setPreview(URL.createObjectURL(f));}}
 
   async function saveProduct(e:React.FormEvent<HTMLFormElement>){
@@ -40,7 +42,7 @@ export default function AdminProductsPage() {
     try{
       const name=form.name.trim();
       if(!name||!form.category_id||!form.price_ngn||Number(form.price_ngn)<=0) throw new Error("Enter a product name, category and valid price.");
-      let image_url=preview||null;let image_path:string|null=null;
+      let image_url=preview||null;let image_path:string|null=existingImagePath;
       if(file){
         if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)) throw new Error("Choose a JPG, PNG, WEBP or AVIF image.");
         if(file.size>5*1024*1024) throw new Error("Image must be 5MB or smaller.");
@@ -51,7 +53,6 @@ export default function AdminProductsPage() {
         const {data:urlData}=supabase.storage.from("product-images").getPublicUrl(path);
         image_url=urlData.publicUrl;image_path=path;
       }
-      const category=categories.find(c=>c.id===form.category_id);
       const values={name,slug:name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+(editing?editing.slice(0,6):crypto.randomUUID().slice(0,6)),category_id:form.category_id,description:form.description||null,price_ngn:Number(form.price_ngn),pack_size:form.pack_size||null,stock_quantity:Math.max(0,Number(form.stock_quantity)||0),is_available:form.is_available,image_url,image_path};
       if(editing){
         const {error:updateError}=await supabase.from("products").update(values).eq("id",editing);
@@ -60,7 +61,7 @@ export default function AdminProductsPage() {
         const {error:insertError}=await supabase.from("products").insert(values);
         if(insertError) throw insertError;
       }
-      setMessage(`${name} saved successfully.`);setModalOpen(false);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");await load();
+      setMessage(`${name} saved successfully.`);setModalOpen(false);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setExistingImagePath(null);await load();
     }catch(err){setError(err instanceof Error?err.message:"Unable to save product.");}
     finally{setBusy(false);}
   }
