@@ -212,3 +212,6 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 @media(max-width:380px){
   .product-visual.product-gallery{height:145px}
 }
+
+/* Official TFH logo sizing */
+.brand-logo{display:block;width:clamp(132px,15vw,174px);height:auto;max-height:64px;object-fit:contain;object-position:left center;border-radius:5px}.brand-footer .brand-logo{width:180px;max-height:82px}@media(max-width:620px){.brand-logo{width:clamp(112px,35vw,145px);max-height:52px}.brand-footer .brand-logo{width:150px;max-height:68px}}
