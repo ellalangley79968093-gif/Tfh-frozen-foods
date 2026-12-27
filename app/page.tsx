@@ -8,7 +8,7 @@ const categories = [
   { name: "Fish", note: "Frozen fish favourites", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Frozen_fish_in_ice1.jpg?width=700" },
   { name: "Seafood", note: "A taste of the sea", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pacific_white_shrimp.jpg" },
   { name: "Sausages", note: "Quick and tasty", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sausages.jpg?width=700" },
-  { name: "Goat meat", note: "Fresh and dried goat meat", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Goat_is_standing.jpg?width=900" },
+  { name: "Goat meat", note: "Fresh and dried goat meat", image: "https://herdhealth.com/wp-content/uploads/2025/04/RAFA-4-768x432.png" },
   { name: "Beef", note: "Beef and cow-meat cuts", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cattle_on_a_farm%2C_Nigeria.jpg?width=700" },
   { name: "Eggs", note: "Kitchen essentials", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_in_carton.jpg?width=700" },
 ];
