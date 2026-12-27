@@ -223,3 +223,11 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 .category-card:hover .category-art img{transform:scale(1.045)}
 .brand-logo{display:none}
 @media(max-width:620px){.category-art{height:122px}}
+
+/* TFH orbit centre: compact typographic brand lockup, no food emoji/card caption */
+.food-card-main{width:220px;height:220px;justify-content:center;transform:none;border-radius:26px;background:linear-gradient(145deg,#ffffff,#e8f7fd);border:1px solid #b9deef;box-shadow:0 22px 55px rgba(20,91,126,.18);}
+.hero-brand-lockup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#16394e;padding:16px;text-align:center;}
+.hero-brand-mark{width:88px;height:88px;border:3px solid #168fc3;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dff4fc);color:#176f99;font:700 31px Georgia,serif;letter-spacing:-2px;box-shadow:0 9px 22px rgba(22,143,195,.18),inset 0 0 0 5px #ffffff;}
+.hero-brand-lockup b{font:700 14px Georgia,serif;letter-spacing:.1em;color:#16394e;margin-top:3px;}
+.hero-brand-lockup small{font:700 9px 'DM Sans',sans-serif;letter-spacing:.28em;color:#168fc3;}
+@media(max-width:620px){.food-card-main{width:190px;height:190px}.hero-brand-mark{width:76px;height:76px;font-size:27px}.hero-brand-lockup b{font-size:12px}}
