@@ -253,3 +253,9 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 .tfh-social-links a .social-facebook{background:#1877f2;border-radius:50%;}
 .tfh-social-links a .social-facebook img{width:19px;height:19px;}
 .tfh-social-links.compact a .social-facebook img{width:21px;height:21px;}
+
+/* Keep supporting copy in the same restrained secondary type scale as the ordering steps. */
+.about-band div:last-child>p:last-child{font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.8;font-weight:400;letter-spacing:0;}
+/* The hero tagline now starts on the same left edge as its headline. */
+.hero-copy>.eyebrow{display:block;margin-left:0;}
+.hero-copy>.eyebrow span{display:none;}
