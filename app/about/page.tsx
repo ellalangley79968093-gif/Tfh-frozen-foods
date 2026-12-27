@@ -7,7 +7,7 @@ export const revalidate = 0;
 export default async function AboutPage(){
  const db=await createSupabaseServerClient();
  const {data:settings}=await db.from("site_settings").select("key,value").in("key",["store_name","tagline","phone","address","opening_hours","delivery_area","delivery_terms","whatsapp_url"]);
- const values=Object.fromEntries((settings||[]).map(x=>[x.key,typeof x.value==="string"?x.value:x.value?.value||""]));
+ const values=Object.fromEntries((settings||[]).map(x=>{const raw=x.value;const value=typeof raw==="string"?raw:raw&&typeof raw==="object"&&!Array.isArray(raw)&&typeof raw.value==="string"?raw.value:"";return [x.key,value]}));
  const get=(key:string,fallback:string)=>values[key]||fallback;
  const {data:reviews}=await db.from("customer_reviews").select("id,customer_name,rating,review_text,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(12);
  return <main className="category-page"><header className="site-header"><Link className="brand" href="/"><span className="brand-mark">TFH</span><span className="brand-copy"><strong>THE FARM HOUSE</strong><small>FROZEN FOOD</small></span></Link><nav className="desktop-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/shop/chicken">Shop</Link><Link href="/cart">Cart</Link></nav><Link className="header-cta" href={get("whatsapp_url","https://wa.link/d265yg")} target="_blank">Contact us ↗</Link></header>
