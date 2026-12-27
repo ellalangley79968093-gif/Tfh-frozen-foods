@@ -16,6 +16,7 @@ export default function AdminProductsPage() {
   const [editing,setEditing] = useState<string|null>(null);
   const [modalOpen,setModalOpen] = useState(false);
   const [file,setFile] = useState<File|null>(null);
+  const [galleryFiles,setGalleryFiles] = useState<File[]>([]);
   const [preview,setPreview] = useState("");
   const [imageUrl,setImageUrl] = useState("");
   const [existingImagePath,setExistingImagePath] = useState<string|null>(null);
@@ -34,8 +35,8 @@ export default function AdminProductsPage() {
 
   useEffect(()=>{ void load(); },[load]);
 
-  function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setImageUrl("");setExistingImagePath(null);setMessage("");setError("");}
-  function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setImageUrl(p.image_url||"");setExistingImagePath(p.image_path);setMessage("");setError("");}
+  function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setGalleryFiles([]);setPreview("");setImageUrl("");setExistingImagePath(null);setMessage("");setError("");}
+  function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setGalleryFiles([]);setPreview(p.image_url||"");setImageUrl(p.image_url||"");setExistingImagePath(p.image_path);setMessage("");setError("");}
   function chooseFile(f:File|null){setFile(f);if(f){setPreview(URL.createObjectURL(f));}}
 
   async function saveProduct(e:React.FormEvent<HTMLFormElement>){
@@ -55,14 +56,29 @@ export default function AdminProductsPage() {
         image_url=urlData.publicUrl;image_path=path;
       }
       const values={name,slug:name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+(editing?editing.slice(0,6):crypto.randomUUID().slice(0,6)),category_id:form.category_id,description:form.description||null,price_ngn:Number(form.price_ngn),pack_size:form.pack_size||null,stock_quantity:Math.max(0,Number(form.stock_quantity)||0),is_available:form.is_available,image_url,image_path};
+      let savedProductId=editing;
       if(editing){
         const {error:updateError}=await supabase.from("products").update(values).eq("id",editing);
         if(updateError) throw updateError;
       }else{
-        const {error:insertError}=await supabase.from("products").insert(values);
+        const {data:created,error:insertError}=await supabase.from("products").insert(values).select("id").single();
         if(insertError) throw insertError;
+        savedProductId=created.id;
       }
-      setMessage(`${name} saved successfully.`);setModalOpen(false);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setImageUrl("");setExistingImagePath(null);await load();
+      if(galleryFiles.length && savedProductId){
+        const rows=[] as {product_id:string;image_url:string;image_path:string;alt_text:string;sort_order:number}[];
+        for(let i=0;i<galleryFiles.length;i++){
+          const photo=galleryFiles[i];
+          if(!["image/jpeg","image/png","image/webp","image/avif"].includes(photo.type)) throw new Error("All gallery photos must be JPG, PNG, WEBP or AVIF.");
+          if(photo.size>5*1024*1024) throw new Error("Each photo must be 5MB or smaller.");
+          const ext=photo.name.split(".").pop()?.toLowerCase()||"jpg";const path="gallery/"+savedProductId+"/"+crypto.randomUUID()+"."+ext;
+          const {error:uploadError}=await supabase.storage.from("product-images").upload(path,photo,{upsert:false,contentType:photo.type});if(uploadError)throw uploadError;
+          const {data:urlData}=supabase.storage.from("product-images").getPublicUrl(path);
+          rows.push({product_id:savedProductId,image_url:urlData.publicUrl,image_path:path,alt_text:name+" photo "+(i+1),sort_order:i});
+        }
+        const {error:galleryError}=await supabase.from("product_images").insert(rows);if(galleryError)throw galleryError;
+      }
+      setMessage(`${name} saved successfully.`);setModalOpen(false);setEditing(null);setForm(emptyForm);setFile(null);setGalleryFiles([]);setPreview("");setImageUrl("");setExistingImagePath(null);await load();
     }catch(err){setError(err instanceof Error?err.message:"Unable to save product.");}
     finally{setBusy(false);}
   }
@@ -91,9 +107,10 @@ export default function AdminProductsPage() {
         <label className="admin-field">Availability<select value={form.is_available?"yes":"no"} onChange={e=>setForm({...form,is_available:e.target.value==="yes"})}><option value="yes">Available in shop</option><option value="no">Hidden / unavailable</option></select></label>
         <label className="admin-field" style={{gridColumn:"1/-1"}}>Description<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} placeholder="Optional product details"/></label>
         <label className="admin-field" style={{gridColumn:"1/-1"}}>Existing image URL (optional)<input type="url" value={imageUrl} onChange={e=>setImageUrl(e.target.value)} placeholder="https://example.com/product-image.jpg"/></label>
-        <label className="admin-field" style={{gridColumn:"1/-1"}}>Product photo (JPG, PNG, WEBP or AVIF; max 5MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>chooseFile(e.target.files?.[0]||null)}/></label>
+        <label className="admin-field" style={{gridColumn:"1/-1"}}>Main product photo (JPG, PNG, WEBP or AVIF; max 5MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>chooseFile(e.target.files?.[0]||null)}/></label>
+        <label className="admin-field" style={{gridColumn:"1/-1"}}>Additional product photos (select multiple; each max 5MB)<input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>setGalleryFiles(Array.from(e.target.files||[]))}/></label>
       </div>
-      {preview&&<div style={{margin:"15px 0"}}><img src={preview} alt="Product preview" style={{width:150,height:120,objectFit:"cover",borderRadius:9}}/><p className="admin-muted">Image preview</p></div>}
+      {preview&&<div style={{margin:"15px 0"}}><img src={preview} alt="Product preview" style={{width:150,height:120,objectFit:"cover",borderRadius:9}}/><p className="admin-muted">Main image preview</p></div>}{galleryFiles.length>0&&<p className="admin-muted">{galleryFiles.length} additional photo(s) selected. They will be added to the product gallery when saved.</p>}
       <p className="admin-muted">When you choose a photo, it uploads to the TFH product image storage when you save.</p>
       <button className="admin-button" disabled={busy} type="submit">{busy?"Saving…":editing?"Save changes":"Create product"}</button>
     </form></div></div>}
