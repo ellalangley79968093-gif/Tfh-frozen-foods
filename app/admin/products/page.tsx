@@ -13,6 +13,7 @@ export default function AdminProductsPage() {
   const [categories,setCategories] = useState<Category[]>([]);
   const [form,setForm] = useState(emptyForm);
   const [editing,setEditing] = useState<string|null>(null);
+  const [modalOpen,setModalOpen] = useState(false);
   const [file,setFile] = useState<File|null>(null);
   const [preview,setPreview] = useState("");
   const [busy,setBusy] = useState(false);
@@ -30,8 +31,8 @@ export default function AdminProductsPage() {
 
   useEffect(()=>{ void load(); },[load]);
 
-  function startNew(){setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setMessage("");setError("");}
-  function startEdit(p:Product){setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setMessage("");setError("");}
+  function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setMessage("");setError("");}
+  function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setMessage("");setError("");}
   function chooseFile(f:File|null){setFile(f);if(f){setPreview(URL.createObjectURL(f));}}
 
   async function saveProduct(e:React.FormEvent<HTMLFormElement>){
@@ -59,7 +60,7 @@ export default function AdminProductsPage() {
         const {error:insertError}=await supabase.from("products").insert(values);
         if(insertError) throw insertError;
       }
-      setMessage(`${name} saved successfully.`);startNew();await load();
+      setMessage(`${name} saved successfully.`);setModalOpen(false);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");await load();
     }catch(err){setError(err instanceof Error?err.message:"Unable to save product.");}
     finally{setBusy(false);}
   }
@@ -81,7 +82,7 @@ export default function AdminProductsPage() {
       {products.map(p=><tr key={p.id}><td>{p.image_url?<img className="admin-product-thumb" src={p.image_url} alt={p.name}/>:<div className="admin-product-thumb" style={{display:"grid",placeItems:"center"}}>❄</div>}</td><td><b>{p.name}</b><div className="admin-muted">{p.pack_size||"No pack size"}</div></td><td>₦{Number(p.price_ngn).toLocaleString("en-NG")}</td><td>{p.stock_quantity}</td><td>{p.is_available?"Available":"Hidden"}</td><td><div style={{display:"flex",gap:7}}><button className="admin-button secondary" onClick={()=>startEdit(p)}>Edit</button><button className="admin-button danger" onClick={()=>void removeProduct(p)}>Delete</button></div></td></tr>)}
       {!products.length&&<tr><td colSpan={6} className="admin-muted">No products yet. Tap “Add product” to create your first one.</td></tr>}
     </tbody></table></div></section>
-    {(editing!==null||form.name!==""||message==="")&&<div className="admin-modal-backdrop" style={{display:editing!==null||form.name!==""?"grid":"none"}}><div className="admin-modal"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><h2>{editing?"Edit product":"Add a product"}</h2><button className="admin-button secondary" type="button" onClick={startNew}>Close</button></div><form onSubmit={saveProduct}>
+    {modalOpen&&<div className="admin-modal-backdrop"><div className="admin-modal"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><h2>{editing?"Edit product":"Add a product"}</h2><button className="admin-button secondary" type="button" onClick={()=>setModalOpen(false)}>Close</button></div><form onSubmit={saveProduct}>
       <div className="admin-form-grid">
         <label className="admin-field">Product name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="e.g. Chicken Wings"/></label>
         <label className="admin-field">Category<select required value={form.category_id} onChange={e=>setForm({...form,category_id:e.target.value})}><option value="">Choose category</option>{categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
