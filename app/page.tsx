@@ -18,8 +18,7 @@ const steps = [
 ];
 function Brand({ footer = false }: { footer?: boolean }) {
   return <a className={`brand ${footer ? "brand-footer" : ""}`} href="/" aria-label="The Farm House Frozen Food home">
-    <span className="brand-mark" aria-hidden="true">TFH</span>
-    <span className="brand-copy"><strong>THE FARM HOUSE</strong><small>FROZEN FOOD</small></span>
+    <img className="brand-logo" src="/tfh-logo.webp" alt="The Farm House Frozen Food" width="150" height="98" />
   </a>;
 }
 export default function Home() {
