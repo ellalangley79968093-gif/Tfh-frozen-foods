@@ -1,7 +1,7 @@
 "use client";
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {createSupabaseBrowserClient} from "../../../lib/supabase/client";
-type Sale={id:string;sale_date:string;product_id:string|null;product_name:string;quantity:number;total_ngn:number};
+type Sale={id:string;sale_date:string;product_id:string|null;product_name:string;quantity:number;total_ngn:number;unit_cost_ngn:number};
 type OnlineOrder={id:string;order_number:string;created_at:string;product_subtotal_ngn:number;delivery_fee_ngn:number};
 type OrderItem={id:string;order_id:string;product_id:string|null;product_name:string;quantity:number;line_total_ngn:number};
 type Purchase={id:string;product_id:string|null;purchase_date:string;product_name:string;quantity:number;unit:string;unit_weight_kg:number|null;total_cost_ngn:number};
@@ -21,7 +21,7 @@ export default function MonthlyReportsPage(){
  const load=useCallback(async()=>{
   setLoading(true);setError("");
   const [s,o,p,e]=await Promise.all([
-   db.from("sales_ledger").select("id,sale_date,product_id,product_name,quantity,total_ngn").gte("sale_date",from).lte("sale_date",to).is("order_id",null).order("sale_date"),
+   db.from("sales_ledger").select("id,sale_date,product_id,product_name,quantity,total_ngn,unit_cost_ngn").gte("sale_date",from).lte("sale_date",to).is("order_id",null).order("sale_date"),
    db.from("orders").select("id,order_number,created_at,product_subtotal_ngn,delivery_fee_ngn").eq("payment_status","verified").gte("created_at",from+"T00:00:00+01:00").lte("created_at",to+"T23:59:59+01:00").order("created_at"),
    db.from("stock_purchases").select("id,product_id,purchase_date,product_name,quantity,unit,unit_weight_kg,total_cost_ngn").lte("purchase_date",to).order("purchase_date"),
    db.from("business_expenses").select("id,expense_date,description,category,amount_ngn").gte("expense_date",from).lte("expense_date",to).order("expense_date")
@@ -39,7 +39,7 @@ export default function MonthlyReportsPage(){
  const offlineRevenue=sales.reduce((n,x)=>n+Number(x.total_ngn||0),0);
  const revenue=onlineRevenue+offlineRevenue;
  const costFor=(productId:string|null,day:string)=>{if(!productId)return null;const rows=purchases.filter(p=>p.product_id===productId&&p.purchase_date<=day);const kg=rows.reduce((n,p)=>n+Number(p.quantity||0)*(p.unit==="carton"?Number(p.unit_weight_kg||0):1),0);const cost=rows.reduce((n,p)=>n+Number(p.total_cost_ngn||0),0);return kg>0?cost/kg:null};
- const offlineCogs=sales.reduce((n,s)=>{const c=costFor(s.product_id,s.sale_date);return n+(c===null?0:c*Number(s.quantity||0))},0);
+ const offlineCogs=sales.reduce((n,s)=>n+Number(s.unit_cost_ngn||0)*Number(s.quantity||0),0);
  const onlineCogs=items.reduce((n,i)=>{const order=orders.find(o=>o.id===i.order_id);if(!order)return n;const c=costFor(i.product_id,lagosDay(order.created_at));return n+(c===null?0:c*Number(i.quantity||0))},0);
  const cogs=offlineCogs+onlineCogs;const grossProfit=revenue-cogs;const netProfit=grossProfit-expenseSpend;
  const missingCost=[...sales.filter(s=>costFor(s.product_id,s.sale_date)===null),...items.filter(i=>{const o=orders.find(x=>x.id===i.order_id);return !o||costFor(i.product_id,lagosDay(o.created_at))===null})].length;
@@ -57,7 +57,7 @@ export default function MonthlyReportsPage(){
     <div className="admin-stat"><span>Estimated net profit</span><strong style={{color:netProfit>=0?"#16804a":"#b42318"}}>{money(netProfit)}</strong><small>Gross profit less expenses</small></div>
     <div className="admin-stat"><span>Stock purchases this month</span><strong>{money(purchaseSpend)}</strong><small>Shown separately from cost of goods sold</small></div>
    </div>
-   <p className="admin-muted" style={{marginTop:16}}>Product costs are estimated using each product's weighted average recorded purchase cost up to the sale date. This assumes quantities sold are entered in kilograms. Record every new purchase to keep the estimate useful. {missingCost>0?missingCost+" sale line(s) have no matching purchase record yet, so their product cost is not included.":"All listed sale lines have a matching purchase-cost record."}</p>
+   <p className="admin-muted" style={{marginTop:16}}>Offline sale costs are saved at the time each sale is entered. Online order costs are estimated using the weighted average recorded purchase cost up to each order date. Carton quantities are converted to kilograms automatically. Record every new purchase to keep the estimates useful. {missingCost>0?missingCost+" sale line(s) have no matching purchase record yet, so their product cost is not included.":"All listed sale lines have a matching purchase-cost record."}</p>
   </section>
   <section className="admin-panel" style={{marginBottom:18}}>
    <h2 style={{marginTop:0}}>＋ Record a business expense</h2><p className="admin-muted">For transport, electricity, packaging and other running costs.</p>
