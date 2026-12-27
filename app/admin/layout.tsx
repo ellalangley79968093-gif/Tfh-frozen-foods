@@ -15,6 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Link href="/admin/payments">₦ <span>Payments</span></Link>
         <Link href="/admin/categories">▧ <span>Categories</span></Link>
         <Link href="/admin/settings">⚙ <span>Website settings</span></Link>
+        <Link href="/admin/reviews">★ <span>Customer reviews</span></Link>
       </nav>
       <div className="admin-sidebar-bottom"><span>Signed in as</span><b>Administrator account</b><form action="/auth/signout" method="post"><button>Sign out</button></form><Link href="/" className="admin-store-link">← View storefront</Link></div>
     </aside>
