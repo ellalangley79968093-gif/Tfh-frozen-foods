@@ -2,12 +2,12 @@ import Link from "next/link";
 import StoreSocialLinks from "../components/store-social-links";
 
 const categories = [
-  { name: "Chicken", note: "Everyday favourites", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_in_a_farm.jpg?width=700" },
-  { name: "Turkey", note: "For special meals", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Turkey_farm.jpg?width=700" },
+  { name: "Chicken", note: "Everyday favourites", image: "https://aviagen.com/assets/Product_Hero/2024/ProductHeroBird_800x700_Ross308__ScaleMaxWidthWzgwMF0.png" },
+  { name: "Turkey", note: "For special meals", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Living_turkey.jpg" },
   { name: "Fish", note: "Frozen fish favourites", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Frozen_fish_in_ice1.jpg?width=700" },
-  { name: "Seafood", note: "A taste of the sea", image: "https://static.wixstatic.com/media/407a1e_e92410e2bfcc4ebc8b0a7536ac5c954d~mv2.jpg/v1/fill/w_980%2Ch_825%2Cq_80/407a1e_e92410e2bfcc4ebc8b0a7536ac5c954d~mv2.jpg" },
+  { name: "Seafood", note: "A taste of the sea", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pacific_white_shrimp.jpg" },
   { name: "Sausages", note: "Quick and tasty", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sausages.jpg?width=700" },
-  { name: "Goat meat", note: "Fresh and dried goat meat", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Farm_goat.jpg?width=700" },
+  { name: "Goat meat", note: "Fresh and dried goat meat", image: "https://commons.wikimedia.org/wiki/Special:FilePath/White_Goat_Standing.jpg" },
   { name: "Beef", note: "Beef and cow-meat cuts", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cattle_on_a_farm%2C_Nigeria.jpg?width=700" },
   { name: "Eggs", note: "Kitchen essentials", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_in_carton.jpg?width=700" },
 ];
