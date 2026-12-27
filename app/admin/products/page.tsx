@@ -1,0 +1,100 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { createSupabaseBrowserClient } from "../../../lib/supabase/client";
+
+type Category = { id: string; name: string; slug: string };
+type Product = { id: string; name: string; slug: string; description: string | null; price_ngn: number; pack_size: string | null; image_url: string | null; image_path: string | null; stock_quantity: number; is_available: boolean; category_id: string | null };
+const emptyForm = { name:"", category_id:"", price_ngn:"", pack_size:"1kg", description:"", stock_quantity:"0", is_available:true };
+
+export default function AdminProductsPage() {
+  const supabase = createSupabaseBrowserClient();
+  const [products,setProducts] = useState<Product[]>([]);
+  const [categories,setCategories] = useState<Category[]>([]);
+  const [form,setForm] = useState(emptyForm);
+  const [editing,setEditing] = useState<string|null>(null);
+  const [file,setFile] = useState<File|null>(null);
+  const [preview,setPreview] = useState("");
+  const [busy,setBusy] = useState(false);
+  const [message,setMessage] = useState("");
+  const [error,setError] = useState("");
+
+  const load = useCallback(async () => {
+    const [{data:p,error:pe},{data:c,error:ce}] = await Promise.all([
+      supabase.from("products").select("*").order("created_at",{ascending:false}),
+      supabase.from("product_categories").select("id,name,slug").eq("is_active",true).order("sort_order")
+    ]);
+    if(pe) setError(pe.message); else setProducts((p||[]) as Product[]);
+    if(ce) setError(ce.message); else setCategories((c||[]) as Category[]);
+  },[supabase]);
+
+  useEffect(()=>{ void load(); },[load]);
+
+  function startNew(){setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setMessage("");setError("");}
+  function startEdit(p:Product){setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setMessage("");setError("");}
+  function chooseFile(f:File|null){setFile(f);if(f){setPreview(URL.createObjectURL(f));}}
+
+  async function saveProduct(e:React.FormEvent<HTMLFormElement>){
+    e.preventDefault();setBusy(true);setError("");setMessage("");
+    try{
+      const name=form.name.trim();
+      if(!name||!form.category_id||!form.price_ngn||Number(form.price_ngn)<=0) throw new Error("Enter a product name, category and valid price.");
+      let image_url=preview||null;let image_path:string|null=null;
+      if(file){
+        if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)) throw new Error("Choose a JPG, PNG, WEBP or AVIF image.");
+        if(file.size>5*1024*1024) throw new Error("Image must be 5MB or smaller.");
+        const ext=file.name.split(".").pop()?.toLowerCase()||"jpg";
+        const path=`${crypto.randomUUID()}.${ext}`;
+        const {error:uploadError}=await supabase.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+        if(uploadError) throw uploadError;
+        const {data:urlData}=supabase.storage.from("product-images").getPublicUrl(path);
+        image_url=urlData.publicUrl;image_path=path;
+      }
+      const category=categories.find(c=>c.id===form.category_id);
+      const values={name,slug:name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+(editing?editing.slice(0,6):crypto.randomUUID().slice(0,6)),category_id:form.category_id,description:form.description||null,price_ngn:Number(form.price_ngn),pack_size:form.pack_size||null,stock_quantity:Math.max(0,Number(form.stock_quantity)||0),is_available:form.is_available,image_url,image_path};
+      if(editing){
+        const {error:updateError}=await supabase.from("products").update(values).eq("id",editing);
+        if(updateError) throw updateError;
+      }else{
+        const {error:insertError}=await supabase.from("products").insert(values);
+        if(insertError) throw insertError;
+      }
+      setMessage(`${name} saved successfully.`);startNew();await load();
+    }catch(err){setError(err instanceof Error?err.message:"Unable to save product.");}
+    finally{setBusy(false);}
+  }
+
+  async function removeProduct(p:Product){
+    if(!window.confirm(`Delete ${p.name}? This cannot be undone.`)) return;
+    setError("");setMessage("");
+    const {error:deleteError}=await supabase.from("products").delete().eq("id",p.id);
+    if(deleteError){setError(deleteError.message);return;}
+    if(p.image_path) await supabase.storage.from("product-images").remove([p.image_path]);
+    setMessage(`${p.name} deleted.`);await load();
+  }
+
+  return <div>
+    <header className="admin-page-head"><div><p className="admin-kicker">STORE CATALOGUE</p><h1>Products & images</h1><p className="admin-subtitle">Add products, change prices, update stock and upload photos from your phone.</p></div><button className="admin-button" onClick={startNew}>＋ Add product</button></header>
+    {message&&<div className="admin-alert">{message}</div>}{error&&<div className="admin-alert admin-error">{error}</div>}
+    <section className="admin-panel" style={{marginBottom:20}}><div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap",alignItems:"center"}}><div><b>{products.length} products</b><p className="admin-muted">Images are stored in Supabase automatically when you upload them here.</p></div><button className="admin-button secondary" onClick={()=>void load()}>Refresh list</button></div></section>
+    <section className="admin-panel"><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>IMAGE</th><th>PRODUCT</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>
+      {products.map(p=><tr key={p.id}><td>{p.image_url?<img className="admin-product-thumb" src={p.image_url} alt={p.name}/>:<div className="admin-product-thumb" style={{display:"grid",placeItems:"center"}}>❄</div>}</td><td><b>{p.name}</b><div className="admin-muted">{p.pack_size||"No pack size"}</div></td><td>₦{Number(p.price_ngn).toLocaleString("en-NG")}</td><td>{p.stock_quantity}</td><td>{p.is_available?"Available":"Hidden"}</td><td><div style={{display:"flex",gap:7}}><button className="admin-button secondary" onClick={()=>startEdit(p)}>Edit</button><button className="admin-button danger" onClick={()=>void removeProduct(p)}>Delete</button></div></td></tr>)}
+      {!products.length&&<tr><td colSpan={6} className="admin-muted">No products yet. Tap “Add product” to create your first one.</td></tr>}
+    </tbody></table></div></section>
+    {(editing!==null||form.name!==""||message==="")&&<div className="admin-modal-backdrop" style={{display:editing!==null||form.name!==""?"grid":"none"}}><div className="admin-modal"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><h2>{editing?"Edit product":"Add a product"}</h2><button className="admin-button secondary" type="button" onClick={startNew}>Close</button></div><form onSubmit={saveProduct}>
+      <div className="admin-form-grid">
+        <label className="admin-field">Product name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="e.g. Chicken Wings"/></label>
+        <label className="admin-field">Category<select required value={form.category_id} onChange={e=>setForm({...form,category_id:e.target.value})}><option value="">Choose category</option>{categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+        <label className="admin-field">Price (₦)<input required type="number" min="1" step="1" value={form.price_ngn} onChange={e=>setForm({...form,price_ngn:e.target.value})} placeholder="8000"/></label>
+        <label className="admin-field">Pack size<input value={form.pack_size} onChange={e=>setForm({...form,pack_size:e.target.value})} placeholder="1kg / 500g pack"/></label>
+        <label className="admin-field">Stock quantity<input type="number" min="0" step="1" value={form.stock_quantity} onChange={e=>setForm({...form,stock_quantity:e.target.value})}/></label>
+        <label className="admin-field">Availability<select value={form.is_available?"yes":"no"} onChange={e=>setForm({...form,is_available:e.target.value==="yes"})}><option value="yes">Available in shop</option><option value="no">Hidden / unavailable</option></select></label>
+        <label className="admin-field" style={{gridColumn:"1/-1"}}>Description<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} placeholder="Optional product details"/></label>
+        <label className="admin-field" style={{gridColumn:"1/-1"}}>Product photo (JPG, PNG, WEBP or AVIF; max 5MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>chooseFile(e.target.files?.[0]||null)}/></label>
+      </div>
+      {preview&&<div style={{margin:"15px 0"}}><img src={preview} alt="Product preview" style={{width:150,height:120,objectFit:"cover",borderRadius:9}}/><p className="admin-muted">Image preview</p></div>}
+      <p className="admin-muted">When you choose a photo, it uploads to the TFH product image storage when you save.</p>
+      <button className="admin-button" disabled={busy} type="submit">{busy?"Saving…":editing?"Save changes":"Create product"}</button>
+    </form></div></div>}
+  </div>;
+}
