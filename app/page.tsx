@@ -2,14 +2,14 @@ import Link from "next/link";
 import StoreSocialLinks from "../components/store-social-links";
 
 const categories = [
-  { name: "Chicken", note: "Everyday favourites", icon: "🐔" },
-  { name: "Turkey", note: "For special meals", icon: "🦃" },
-  { name: "Fish", note: "Frozen fish favourites", icon: "🐟" },
-  { name: "Seafood", note: "A taste of the sea", icon: "🦐" },
-  { name: "Sausages", note: "Quick and tasty", icon: "🌭" },
-  { name: "Goat meat", note: "Fresh and dried goat meat", icon: "🐐" },
-  { name: "Beef", note: "Beef and cow-meat cuts", icon: "🐄" },
-  { name: "Eggs", note: "Kitchen essentials", icon: "🥚" },
+  { name: "Chicken", note: "Everyday favourites", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_in_a_farm.jpg?width=700" },
+  { name: "Turkey", note: "For special meals", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Turkey_farm.jpg?width=700" },
+  { name: "Fish", note: "Frozen fish favourites", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Frozen_fish_in_ice1.jpg?width=700" },
+  { name: "Seafood", note: "A taste of the sea", image: "https://static.wixstatic.com/media/407a1e_e92410e2bfcc4ebc8b0a7536ac5c954d~mv2.jpg/v1/fill/w_980%2Ch_825%2Cq_80/407a1e_e92410e2bfcc4ebc8b0a7536ac5c954d~mv2.jpg" },
+  { name: "Sausages", note: "Quick and tasty", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sausages.jpg?width=700" },
+  { name: "Goat meat", note: "Fresh and dried goat meat", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Farm_goat.jpg?width=700" },
+  { name: "Beef", note: "Beef and cow-meat cuts", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cattle_on_a_farm%2C_Nigeria.jpg?width=700" },
+  { name: "Eggs", note: "Kitchen essentials", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_in_carton.jpg?width=700" },
 ];
 const steps = [
   ["01", "Choose your products", "Browse our range and add your favourites to your cart."],
@@ -18,7 +18,8 @@ const steps = [
 ];
 function Brand({ footer = false }: { footer?: boolean }) {
   return <a className={`brand ${footer ? "brand-footer" : ""}`} href="/" aria-label="The Farm House Frozen Food home">
-    <img className="brand-logo" src="https://raw.githubusercontent.com/ellalangley79968093-gif/Tfh-frozen-foods/main/public/tfh-logo.webp?v=2" alt="The Farm House Frozen Food" width="150" height="98" />
+    <span className="brand-mark" aria-hidden="true">TFH</span>
+    <span className="brand-copy"><strong>THE FARM HOUSE</strong><small>FROZEN FOOD</small></span>
   </a>;
 }
 export default function Home() {
@@ -40,7 +41,7 @@ export default function Home() {
       <div className="hero-art" aria-label="Animated frozen food illustration"><div className="art-circle art-circle-one" /><div className="art-circle art-circle-two" /><div className="orbit orbit-one" aria-hidden="true"><span className="orbit-food orbit-fish">🐟</span><span className="orbit-food orbit-seafood">🦐</span><span className="orbit-food orbit-turkey">🦃</span><span className="orbit-food orbit-egg">🥚</span><span className="orbit-food orbit-chicken">🐔</span></div><div className="food-card food-card-main"><span>🐔</span><b>Quality proteins</b><small>For every kind of meal</small></div><div className="fresh-stamp"><span>❄</span> GOODNESS<br/>IN EVERY<br/>ORDER</div></div>
     </section>
     <section className="benefits"><div><span className="benefit-icon">❄</span><p><b>Quality frozen foods</b><small>Selected with care</small></p></div><div><span className="benefit-icon">📍</span><p><b>Abuja-wide delivery</b><small>We bring it to your door</small></p></div><div><span className="benefit-icon">♡</span><p><b>Friendly service</b><small>Here to make it easy</small></p></div></section>
-    <section className="section shop-section" id="shop"><div className="section-heading"><div><p className="eyebrow">SHOP THE RANGE</p><h2>Find something <em>delicious.</em></h2></div><p>Explore our frozen food categories and browse the available products, pack sizes and prices.</p></div><div className="category-grid">{categories.map(category => <a className="category-card" key={category.name} href={`/shop/${category.name.toLowerCase().replaceAll(" ", "-")}`} aria-label={`Browse ${category.name}`}><div className="category-art"><span>{category.icon}</span></div><div className="category-info"><div><h3>{category.name}</h3><p>{category.note}</p></div><span className="category-arrow">↗</span></div></a>)}</div></section>
+    <section className="section shop-section" id="shop"><div className="section-heading"><div><p className="eyebrow">SHOP THE RANGE</p><h2>Find something <em>delicious.</em></h2></div><p>Explore our frozen food categories and browse the available products, pack sizes and prices.</p></div><div className="category-grid">{categories.map(category => <a className="category-card" key={category.name} href={`/shop/${category.name.toLowerCase().replaceAll(" ", "-")}`} aria-label={`Browse ${category.name}`}><div className="category-art"><img src={category.image} alt={`${category.name} category`} loading="lazy" decoding="async" /></div><div className="category-info"><div><h3>{category.name}</h3><p>{category.note}</p></div><span className="category-arrow">↗</span></div></a>)}</div></section>
     <section className="about-band"><div className="about-emblem">TFH<span>❄</span></div><div><p className="eyebrow">WELCOME TO THE FARM HOUSE</p><h2>Good food. Thoughtfully <em>handled.</em></h2><p>We bring together quality frozen proteins and helpful service to make stocking your kitchen easier. From chicken and turkey to fish, seafood and more, we are here for your everyday cooking needs.</p><Link className="text-link" href="/about">Discover our story and customer reviews →</Link></div></section>
     <section className="section delivery-section" id="delivery"><div className="section-heading centered"><div><p className="eyebrow">SIMPLE FROM START TO DOOR</p><h2>How ordering <em>works.</em></h2></div><p>Clear steps, so you know what to expect with every order.</p></div><div className="steps-grid">{steps.map(([number,title,description]) => <article className="step-card" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div><p className="delivery-note">Delivery is currently available within Abuja, Nigeria. Delivery charges are separate from product payment.</p></section>
     <section className="contact-band" id="contact"><div><p className="eyebrow">LET'S GET YOUR KITCHEN STOCKED</p><h2>Need a hand with your order?</h2><p>Talk to us on WhatsApp or visit us in Kubwa, Abuja.</p></div><a className="button button-light" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Chat on WhatsApp <span>↗</span></a></section>
