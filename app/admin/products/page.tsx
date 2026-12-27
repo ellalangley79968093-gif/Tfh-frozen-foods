@@ -17,6 +17,7 @@ export default function AdminProductsPage() {
   const [modalOpen,setModalOpen] = useState(false);
   const [file,setFile] = useState<File|null>(null);
   const [preview,setPreview] = useState("");
+  const [imageUrl,setImageUrl] = useState("");
   const [existingImagePath,setExistingImagePath] = useState<string|null>(null);
   const [busy,setBusy] = useState(false);
   const [message,setMessage] = useState("");
@@ -33,8 +34,8 @@ export default function AdminProductsPage() {
 
   useEffect(()=>{ void load(); },[load]);
 
-  function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setExistingImagePath(null);setMessage("");setError("");}
-  function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setExistingImagePath(p.image_path);setMessage("");setError("");}
+  function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setImageUrl("");setExistingImagePath(null);setMessage("");setError("");}
+  function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setPreview(p.image_url||"");setImageUrl(p.image_url||"");setExistingImagePath(p.image_path);setMessage("");setError("");}
   function chooseFile(f:File|null){setFile(f);if(f){setPreview(URL.createObjectURL(f));}}
 
   async function saveProduct(e:React.FormEvent<HTMLFormElement>){
@@ -42,7 +43,7 @@ export default function AdminProductsPage() {
     try{
       const name=form.name.trim();
       if(!name||!form.category_id||!form.price_ngn||Number(form.price_ngn)<=0) throw new Error("Enter a product name, category and valid price.");
-      let image_url=preview||null;let image_path:string|null=existingImagePath;
+      let image_url=imageUrl.trim()||null;let image_path:string|null=existingImagePath;
       if(file){
         if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)) throw new Error("Choose a JPG, PNG, WEBP or AVIF image.");
         if(file.size>5*1024*1024) throw new Error("Image must be 5MB or smaller.");
@@ -61,7 +62,7 @@ export default function AdminProductsPage() {
         const {error:insertError}=await supabase.from("products").insert(values);
         if(insertError) throw insertError;
       }
-      setMessage(`${name} saved successfully.`);setModalOpen(false);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setExistingImagePath(null);await load();
+      setMessage(`${name} saved successfully.`);setModalOpen(false);setEditing(null);setForm(emptyForm);setFile(null);setPreview("");setImageUrl("");setExistingImagePath(null);await load();
     }catch(err){setError(err instanceof Error?err.message:"Unable to save product.");}
     finally{setBusy(false);}
   }
@@ -92,6 +93,7 @@ export default function AdminProductsPage() {
         <label className="admin-field">Stock quantity<input type="number" min="0" step="1" value={form.stock_quantity} onChange={e=>setForm({...form,stock_quantity:e.target.value})}/></label>
         <label className="admin-field">Availability<select value={form.is_available?"yes":"no"} onChange={e=>setForm({...form,is_available:e.target.value==="yes"})}><option value="yes">Available in shop</option><option value="no">Hidden / unavailable</option></select></label>
         <label className="admin-field" style={{gridColumn:"1/-1"}}>Description<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} placeholder="Optional product details"/></label>
+        <label className="admin-field" style={{gridColumn:"1/-1"}}>Existing image URL (optional)<input type="url" value={imageUrl} onChange={e=>setImageUrl(e.target.value)} placeholder="https://example.com/product-image.jpg"/></label>
         <label className="admin-field" style={{gridColumn:"1/-1"}}>Product photo (JPG, PNG, WEBP or AVIF; max 5MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>chooseFile(e.target.files?.[0]||null)}/></label>
       </div>
       {preview&&<div style={{margin:"15px 0"}}><img src={preview} alt="Product preview" style={{width:150,height:120,objectFit:"cover",borderRadius:9}}/><p className="admin-muted">Image preview</p></div>}
