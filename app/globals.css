@@ -239,3 +239,12 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 .food-card-main .hero-brand-lockup b{font-family:Georgia,serif;font-size:11px;font-weight:500;line-height:1.25;letter-spacing:.075em;color:#16394e;margin:2px 0 0;white-space:nowrap;}
 .food-card-main .hero-brand-lockup small{font-family:Arial,sans-serif;font-size:8px;font-weight:500;line-height:1.2;letter-spacing:.22em;color:#168fc3;margin:0;}
 @media(max-width:620px){.food-card-main .hero-brand-mark{width:58px;height:58px;min-width:58px;font-size:23px}.food-card-main .hero-brand-lockup b{font-size:10px}.food-card-main .hero-brand-lockup small{font-size:7px}}
+
+/* Recognisable social brand marks for the storefront footer and social section. */
+.tfh-social-links a .social-brand-icon{width:30px;height:30px;min-width:30px;border-radius:8px;display:grid;place-items:center;overflow:hidden;box-sizing:border-box;}
+.tfh-social-links a .social-brand-icon img{display:block;width:19px;height:19px;object-fit:contain;}
+.tfh-social-links a .social-tiktok{background:#050505;color:#fff;}
+.tfh-social-links a .social-instagram{background:linear-gradient(135deg,#6546d9 0%,#c52aa2 42%,#f04452 70%,#ffb43b 100%);color:#fff;}
+.tfh-social-links.compact a{gap:8px;}
+.tfh-social-links.compact a .social-brand-icon{width:32px;height:32px;min-width:32px;border-radius:9px;}
+.tfh-social-links.compact a .social-brand-icon img{width:21px;height:21px;}
