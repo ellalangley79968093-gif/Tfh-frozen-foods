@@ -2,8 +2,8 @@ import { createSupabaseServerClient } from "../lib/supabase/server";
 
 const networks = [
   { key: "facebook_url", label: "Facebook", mark: "f" },
-  { key: "tiktok_url", label: "TikTok", mark: "♪" },
-  { key: "instagram_url", label: "Instagram", mark: "◎" },
+  { key: "tiktok_url", label: "TikTok", mark: "tiktok" },
+  { key: "instagram_url", label: "Instagram", mark: "instagram" },
 ];
 
 export default async function StoreSocialLinks({ compact = false }: { compact?: boolean }) {
@@ -18,7 +18,7 @@ export default async function StoreSocialLinks({ compact = false }: { compact?: 
     {networks.map(n => {
       const url = values[n.key];
       return <a key={n.key} href={/^https?:\/\//i.test(url) ? url : "#contact"} target={/^https?:\/\//i.test(url) ? "_blank" : undefined} rel="noopener noreferrer" aria-label={/^https?:\/\//i.test(url) ? `Visit our ${n.label} page` : `${n.label} page coming soon`} title={n.label}>
-        <span aria-hidden="true">{n.mark}</span><small>{n.label}</small><b>@tfh_frozenfood</b>
+        <span className={`social-brand-icon social-${n.mark}`} aria-hidden="true">{n.mark === "tiktok" ? <img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="" /> : n.mark === "instagram" ? <img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" /> : "f"}</span><small>{n.label}</small><b>@tfh_frozenfood</b>
       </a>;
     })}
   </div>;
