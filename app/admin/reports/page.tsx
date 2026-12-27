@@ -4,7 +4,7 @@ import {createSupabaseBrowserClient} from "../../../lib/supabase/client";
 type Sale={id:string;sale_date:string;product_id:string|null;product_name:string;quantity:number;total_ngn:number};
 type OnlineOrder={id:string;order_number:string;created_at:string;product_subtotal_ngn:number;delivery_fee_ngn:number};
 type OrderItem={id:string;order_id:string;product_id:string|null;product_name:string;quantity:number;line_total_ngn:number};
-type Purchase={id:string;product_id:string|null;purchase_date:string;product_name:string;quantity:number;total_cost_ngn:number};
+type Purchase={id:string;product_id:string|null;purchase_date:string;product_name:string;quantity:number;unit:string;unit_weight_kg:number|null;total_cost_ngn:number};
 type Expense={id:string;expense_date:string;description:string;category:string;amount_ngn:number};
 const db=createSupabaseBrowserClient();
 const money=(n:number)=>"₦"+Number(n||0).toLocaleString("en-NG",{maximumFractionDigits:2});
@@ -23,7 +23,7 @@ export default function MonthlyReportsPage(){
   const [s,o,p,e]=await Promise.all([
    db.from("sales_ledger").select("id,sale_date,product_id,product_name,quantity,total_ngn").gte("sale_date",from).lte("sale_date",to).is("order_id",null).order("sale_date"),
    db.from("orders").select("id,order_number,created_at,product_subtotal_ngn,delivery_fee_ngn").eq("payment_status","verified").gte("created_at",from+"T00:00:00+01:00").lte("created_at",to+"T23:59:59+01:00").order("created_at"),
-   db.from("stock_purchases").select("id,product_id,purchase_date,product_name,quantity,total_cost_ngn").lte("purchase_date",to).order("purchase_date"),
+   db.from("stock_purchases").select("id,product_id,purchase_date,product_name,quantity,unit,unit_weight_kg,total_cost_ngn").lte("purchase_date",to).order("purchase_date"),
    db.from("business_expenses").select("id,expense_date,description,category,amount_ngn").gte("expense_date",from).lte("expense_date",to).order("expense_date")
   ]);
   const issue=s.error||o.error||p.error||e.error;
@@ -38,7 +38,7 @@ export default function MonthlyReportsPage(){
  const onlineRevenue=orders.reduce((n,x)=>n+Number(x.product_subtotal_ngn||0),0);
  const offlineRevenue=sales.reduce((n,x)=>n+Number(x.total_ngn||0),0);
  const revenue=onlineRevenue+offlineRevenue;
- const costFor=(productId:string|null,day:string)=>{if(!productId)return null;const rows=purchases.filter(p=>p.product_id===productId&&p.purchase_date<=day);const kg=rows.reduce((n,p)=>n+Number(p.quantity||0),0);const cost=rows.reduce((n,p)=>n+Number(p.total_cost_ngn||0),0);return kg>0?cost/kg:null};
+ const costFor=(productId:string|null,day:string)=>{if(!productId)return null;const rows=purchases.filter(p=>p.product_id===productId&&p.purchase_date<=day);const kg=rows.reduce((n,p)=>n+Number(p.quantity||0)*(p.unit==="carton"?Number(p.unit_weight_kg||0):1),0);const cost=rows.reduce((n,p)=>n+Number(p.total_cost_ngn||0),0);return kg>0?cost/kg:null};
  const offlineCogs=sales.reduce((n,s)=>{const c=costFor(s.product_id,s.sale_date);return n+(c===null?0:c*Number(s.quantity||0))},0);
  const onlineCogs=items.reduce((n,i)=>{const order=orders.find(o=>o.id===i.order_id);if(!order)return n;const c=costFor(i.product_id,lagosDay(order.created_at));return n+(c===null?0:c*Number(i.quantity||0))},0);
  const cogs=offlineCogs+onlineCogs;const grossProfit=revenue-cogs;const netProfit=grossProfit-expenseSpend;
@@ -75,7 +75,7 @@ export default function MonthlyReportsPage(){
   </section>
   <section className="admin-panel">
    <h2 style={{marginTop:0}}>Purchases and expenses</h2>
-   {loading?<p className="admin-muted">Loading records…</p>:<div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody>{purchases.filter(p=>p.purchase_date>=from&&p.purchase_date<=to).map(p=><tr key={p.id}><td>{p.purchase_date}</td><td>{p.product_name} · {p.quantity} kg</td><td>Product purchase</td><td><b>{money(Number(p.total_cost_ngn))}</b></td></tr>)}{expenses.map(e=><tr key={e.id}><td>{e.expense_date}</td><td>{e.description}</td><td>Business expense</td><td><b>{money(Number(e.amount_ngn))}</b></td></tr>)}</tbody></table></div>}
+   {loading?<p className="admin-muted">Loading records…</p>:<div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody>{purchases.filter(p=>p.purchase_date>=from&&p.purchase_date<=to).map(p=><tr key={p.id}><td>{p.purchase_date}</td><td>{p.product_name} · {p.quantity} {p.unit==="carton"?"carton(s)":"kg"}{p.unit==="carton"?" · "+Number(p.unit_weight_kg||0)+"kg each":""}</td><td>Product purchase</td><td><b>{money(Number(p.total_cost_ngn))}</b></td></tr>)}{expenses.map(e=><tr key={e.id}><td>{e.expense_date}</td><td>{e.description}</td><td>Business expense</td><td><b>{money(Number(e.amount_ngn))}</b></td></tr>)}</tbody></table></div>}
   </section>
  </div>;
 }
