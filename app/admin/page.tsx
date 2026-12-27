@@ -9,14 +9,15 @@ export default async function AdminDashboardPage() {
   const { data: adminRecord } = await supabase.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
   if (!adminRecord) redirect("/admin/login");
 
-  const [{count:products},{count:orders},{count:categories},{count:paidOrders},{count:pendingOrders}] = await Promise.all([
+  const [{count:products},{count:orders},{count:categories},{count:paidOrders},{count:pendingOrders},{count:purchases}] = await Promise.all([
     supabase.from("products").select("*",{count:"exact",head:true}),
     supabase.from("orders").select("*",{count:"exact",head:true}),
     supabase.from("product_categories").select("*",{count:"exact",head:true}),
     supabase.from("orders").select("*",{count:"exact",head:true}).eq("payment_status","verified"),
-    supabase.from("orders").select("*",{count:"exact",head:true}).eq("payment_status","pending")
+    supabase.from("orders").select("*",{count:"exact",head:true}).eq("payment_status","pending"),
+    supabase.from("stock_purchases").select("*",{count:"exact",head:true})
   ]);
-  const cards=[["Products",products??0,"Manage catalogue","/admin/products"],["Orders",orders??0,"View customer orders","/admin/orders"],["Categories",categories??0,"Manage shop categories","/admin/categories"],["Paid orders",paidOrders??0,"Verified payments","/admin/payments"],["Awaiting payment",pendingOrders??0,"Payment status","/admin/payments"],["Purchases",0,"Record stock costs","/admin/purchases"]];
+  const cards=[["Products",products??0,"Manage catalogue","/admin/products"],["Orders",orders??0,"View customer orders","/admin/orders"],["Categories",categories??0,"Manage shop categories","/admin/categories"],["Paid orders",paidOrders??0,"Verified payments","/admin/payments"],["Awaiting payment",pendingOrders??0,"Payment status","/admin/payments"],["Purchases",purchases??0,"Record stock costs","/admin/purchases"]];
   return <div>
     <header className="admin-page-head"><div><p className="admin-kicker">TFH STORE MANAGEMENT</p><h1>Welcome back</h1><p className="admin-subtitle">Signed in as {user.email}. Manage your online store from one place.</p></div><Link className="admin-button" href="/admin/products" style={{textDecoration:"none"}}>＋ Add product</Link></header>
     <section className="admin-grid">{cards.map(([label,count,desc,href])=><Link href={String(href)} key={String(label)} className="admin-stat" style={{textDecoration:"none",color:"inherit"}}><span>{label}</span><strong>{count}</strong><small style={{color:"#1688bd"}}>{desc} →</small></Link>)}</section>
