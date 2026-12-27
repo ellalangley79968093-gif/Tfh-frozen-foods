@@ -215,3 +215,11 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 
 /* Official TFH logo sizing */
 .brand-logo{display:block;width:clamp(132px,15vw,174px);height:auto;max-height:64px;object-fit:contain;object-position:left center;border-radius:5px}.brand-footer .brand-logo{width:180px;max-height:82px}@media(max-width:620px){.brand-logo{width:clamp(112px,35vw,145px);max-height:52px}.brand-footer .brand-logo{width:150px;max-height:68px}}
+
+/* Real category photography: compact, consistent crop and responsive cards */
+.category-art{height:155px;background:#eaf4f8;position:relative;overflow:hidden;display:block}
+.category-art:after{content:none}
+.category-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s ease}
+.category-card:hover .category-art img{transform:scale(1.045)}
+.brand-logo{display:none}
+@media(max-width:620px){.category-art{height:122px}}
