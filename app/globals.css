@@ -64,3 +64,55 @@
 /* TFH cart, checkout and product gallery */
 .product-gallery{position:relative}.product-gallery>img{width:100%;height:100%;object-fit:cover}.gallery-arrow{position:absolute;top:46%;width:34px;height:34px;border:0;border-radius:50%;background:#071522dd;color:#fff;font-size:26px;cursor:pointer}.gallery-arrow.prev{left:9px}.gallery-arrow.next{right:9px}.gallery-count{position:absolute;right:10px;top:10px;background:#071522dd;color:#fff;border-radius:20px;padding:4px 8px;font-size:10px}.gallery-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}.gallery-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#ffffff88}.gallery-dots button.active{background:#fff;transform:scale(1.25)}.product-description{font-size:12px;color:var(--muted);line-height:1.5}.product-order{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:8px;padding:12px 14px;background:var(--ice);color:#06111a;font-weight:700;cursor:pointer;font-family:inherit}.product-order:hover{background:#fff}.cart-page-content{width:min(1100px,90%);margin:35px auto 70px;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:start}.cart-lines,.cart-summary,.cart-empty,.checkout-form{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}.cart-line{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-line:last-child{border-bottom:0}.cart-line>img,.cart-line-placeholder{width:105px;height:95px;object-fit:cover;border-radius:9px;background:#102b3c}.cart-line-placeholder{display:grid;place-items:center;font-size:32px}.cart-line-info{display:grid;gap:6px;flex:1}.cart-line-info small{color:var(--muted)}.cart-line-info strong{color:var(--ice-light)}.cart-qty{display:flex;align-items:center;gap:10px;margin-top:4px}.cart-qty button{border:1px solid var(--line);background:#102b3c;color:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}.cart-qty .cart-remove{margin-left:8px;color:#ffb7b7}.cart-summary h2,.checkout-form h2{margin-top:0}.cart-summary p{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:13px}.cart-summary p b{color:var(--ink)}.cart-summary .cart-total{border-top:1px solid var(--line);padding-top:15px;font-size:16px;color:var(--ink)}.cart-checkout{display:block;text-align:center;margin-top:20px}.cart-continue{display:block;text-align:center;color:var(--ice-light);margin-top:15px;font-size:13px}.cart-empty{text-align:center;grid-column:1/-1}.checkout-layout{width:min(1100px,90%);margin:35px auto 70px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start}.checkout-form{display:grid;gap:14px}.checkout-form label{display:grid;gap:7px;color:var(--muted);font-size:13px}.checkout-form input,.checkout-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#071522;color:#fff;font:inherit}.checkout-form textarea{min-height:80px;resize:vertical}.checkout-form button:disabled{opacity:.6}.checkout-summary{position:sticky;top:100px}.checkout-summary p span:first-child{max-width:65%}.checkout-hint{color:var(--muted);font-size:12px;line-height:1.6}.checkout-error{color:#ffb7b7;background:#431f29;padding:10px;border-radius:8px}.checkout-form .header-cta{border:0;cursor:pointer;font:inherit;font-weight:700}.cart-page-content .header-cta{display:block;text-align:center}
 @media(max-width:760px){.cart-page-content,.checkout-layout{grid-template-columns:1fr;width:92%;gap:15px}.checkout-summary{position:static}.cart-line>img,.cart-line-placeholder{width:82px;height:82px}.cart-summary,.cart-lines,.checkout-form{padding:17px}.product-gallery .gallery-arrow{width:30px;height:30px}}
+
+
+/* TFH social links, dedicated About page and customer testimonials */
+.tfh-social-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tfh-social-links a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:40px;padding:8px 12px;border:1px solid #31566e;border-radius:24px;background:#102334;color:#eaf7ff;transition:.2s}
+.tfh-social-links a:hover{border-color:var(--ice);background:#173b53;color:var(--ice-light);transform:translateY(-2px)}
+.tfh-social-links a span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-weight:800;font-size:16px;color:var(--ice)}
+.tfh-social-links a small{font-size:11px;font-weight:600}
+.tfh-social-links.compact{gap:8px;margin-top:12px}
+.tfh-social-links.compact a{min-width:36px;min-height:36px;padding:6px}
+.tfh-about-hero{padding:85px 8% 75px;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(28,135,190,.24),transparent 58%),linear-gradient(120deg,#05090e,#0a1c2b);border-bottom:1px solid var(--line)}
+.tfh-about-hero h1{font:600 clamp(42px,6vw,68px)/1.12 'Playfair Display',Georgia,serif;color:#fff;margin:0 auto;max-width:850px}
+.tfh-about-hero h1 em{color:var(--ice)}
+.tfh-about-hero>p:last-child{max-width:620px;margin:20px auto 0;color:var(--muted);font-size:15px;line-height:1.8}
+.tfh-about-content{padding:75px 9%;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:start;background:#07111a}
+.tfh-about-story h2,.tfh-reviews-heading h2,.tfh-about-social h2{font:600 clamp(30px,4vw,43px)/1.15 'Playfair Display',Georgia,serif;color:#fff;margin:0 0 18px}
+.tfh-about-story>p:not(.eyebrow){color:#b9cbd7;font-size:14px;line-height:1.9}
+.tfh-about-story .button{margin-top:15px}
+.tfh-about-facts{display:grid;gap:12px}
+.tfh-about-facts>div{padding:18px 20px;border:1px solid #23465d;border-radius:12px;background:linear-gradient(145deg,#122536,#091722)}
+.tfh-about-facts span{font-size:20px;margin-right:9px}
+.tfh-about-facts b{color:var(--ice-light);font-size:13px}
+.tfh-about-facts p{color:#b9cbd7;font-size:12px;line-height:1.7;margin:9px 0 0}
+.tfh-about-facts a:hover{color:var(--ice)}
+.tfh-reviews-section{padding:75px 9%;background:#0a1520;border-top:1px solid var(--line)}
+.tfh-reviews-heading{text-align:center;margin-bottom:30px}
+.tfh-reviews-heading>p:last-child{color:var(--muted);font-size:13px}
+.tfh-reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.tfh-review-card,.tfh-no-reviews{padding:22px;border:1px solid #23465d;border-radius:13px;background:#102232}
+.tfh-review-stars{color:#f5c451;letter-spacing:3px;font-size:16px}
+.tfh-review-card p{color:#d2e1e9;font-size:13px;line-height:1.8;min-height:75px}
+.tfh-review-card b{font-size:12px;color:var(--ice-light)}
+.tfh-no-reviews{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px}
+.tfh-review-form{max-width:650px;margin:35px auto 0;padding:25px;border:1px solid #31566e;border-radius:15px;background:#0c1c29;display:grid;gap:14px}
+.tfh-review-form h2{font:600 26px 'Playfair Display',Georgia,serif;color:#fff;margin:0}
+.tfh-review-form>p{font-size:12px;color:var(--muted);margin:0}
+.tfh-review-form label{display:grid;gap:7px;color:#d2e1e9;font-size:12px;font-weight:600}
+.tfh-review-form input,.tfh-review-form select,.tfh-review-form textarea{width:100%;padding:12px;border:1px solid #31566e;border-radius:8px;background:#071522;color:#fff;font:inherit}
+.tfh-review-form textarea{resize:vertical}
+.tfh-review-form button{justify-content:center;border:0;cursor:pointer;font:inherit}
+.tfh-review-form button:disabled{opacity:.6}
+.tfh-review-form>small{color:#91aaba;font-size:10px}
+.tfh-review-success{background:#123b2b;color:#a7f0c5;padding:10px;border-radius:8px;font-size:12px}
+.tfh-review-error{background:#431f29;color:#ffc0c0;padding:10px;border-radius:8px;font-size:12px}
+.tfh-about-social{padding:45px 9%;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(100deg,#153b55,#0e2639)}
+.tfh-about-social h2{margin-bottom:8px}
+.tfh-about-social p:last-child{color:#c1d6e4;font-size:12px;margin:0}
+.tfh-about-social .tfh-social-links{margin-top:0}
+.admin-review-list{display:grid;gap:14px}
+.admin-review-list article p{color:#526c7e;line-height:1.7}
+@media(max-width:760px){.tfh-about-content{grid-template-columns:1fr;padding:55px 7%;gap:28px}.tfh-reviews-section{padding:55px 6%}.tfh-reviews-grid{grid-template-columns:1fr 1fr}.tfh-about-social{padding:38px 7%;align-items:flex-start;flex-direction:column}.tfh-about-social .tfh-social-links{margin-top:5px}}
+@media(max-width:520px){.tfh-about-hero{padding:60px 7%}.tfh-about-hero h1{font-size:43px}.tfh-reviews-grid{grid-template-columns:1fr}.tfh-review-card p{min-height:0}.tfh-review-form{padding:18px}.tfh-social-links a small{font-size:10px}}
