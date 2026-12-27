@@ -231,3 +231,11 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 .hero-brand-lockup b{font:700 14px Georgia,serif;letter-spacing:.1em;color:#16394e;margin-top:3px;}
 .hero-brand-lockup small{font:700 9px 'DM Sans',sans-serif;letter-spacing:.28em;color:#168fc3;}
 @media(max-width:620px){.food-card-main{width:190px;height:190px}.hero-brand-mark{width:76px;height:76px;font-size:27px}.hero-brand-lockup b{font-size:12px}}
+
+/* Refined hero logo: keep the complete lockup small, light and optically centred inside the card. */
+.food-card-main{display:flex;align-items:center;justify-content:center;}
+.food-card-main .hero-brand-lockup{width:100%;height:100%;padding:18px;gap:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;}
+.food-card-main .hero-brand-mark{width:64px;height:64px;min-width:64px;border:2px solid #168fc3;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#eaf8fd);color:#176f99;font-family:Georgia,serif;font-size:25px;font-weight:500;line-height:1;letter-spacing:-1.5px;box-shadow:0 4px 12px rgba(22,143,195,.12),inset 0 0 0 3px #fff;filter:none;animation:none;flex:0 0 auto;}
+.food-card-main .hero-brand-lockup b{font-family:Georgia,serif;font-size:11px;font-weight:500;line-height:1.25;letter-spacing:.075em;color:#16394e;margin:2px 0 0;white-space:nowrap;}
+.food-card-main .hero-brand-lockup small{font-family:Arial,sans-serif;font-size:8px;font-weight:500;line-height:1.2;letter-spacing:.22em;color:#168fc3;margin:0;}
+@media(max-width:620px){.food-card-main .hero-brand-mark{width:58px;height:58px;min-width:58px;font-size:23px}.food-card-main .hero-brand-lockup b{font-size:10px}.food-card-main .hero-brand-lockup small{font-size:7px}}
