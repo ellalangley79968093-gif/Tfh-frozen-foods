@@ -78,7 +78,7 @@ export default function AdminProductsPage() {
           rows.push({product_id:savedProductId,image_url:urlData.publicUrl,image_path:path,alt_text:name+" photo "+(i+1),sort_order:i+1});
         }
         const enteredUrls=galleryUrls.map(u=>u.trim()).filter(Boolean);
-        for(const url of enteredUrls){if(!/^https?:\\/\\//i.test(url))throw new Error("Enter a complete image URL starting with https:// or http://.");}
+        for(const url of enteredUrls){if(!(url.startsWith("https://")||url.startsWith("http://")))throw new Error("Enter a complete image URL starting with https:// or http://.");}
         for(let i=0;i<enteredUrls.length;i++)rows.push({product_id:savedProductId,image_url:enteredUrls[i],image_path:null,alt_text:name+" image URL "+(i+2),sort_order:galleryFiles.length+i+1});
         if(rows.length){const {error:galleryError}=await supabase.from("product_images").insert(rows);if(galleryError)throw galleryError;}
       }
