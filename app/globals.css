@@ -248,3 +248,8 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 .tfh-social-links.compact a{gap:8px;}
 .tfh-social-links.compact a .social-brand-icon{width:32px;height:32px;min-width:32px;border-radius:9px;}
 .tfh-social-links.compact a .social-brand-icon img{width:21px;height:21px;}
+
+/* Facebook's recognisable blue circular brand mark. */
+.tfh-social-links a .social-facebook{background:#1877f2;border-radius:50%;}
+.tfh-social-links a .social-facebook img{width:19px;height:19px;}
+.tfh-social-links.compact a .social-facebook img{width:21px;height:21px;}
