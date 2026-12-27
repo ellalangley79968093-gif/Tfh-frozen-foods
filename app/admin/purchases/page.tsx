@@ -17,7 +17,7 @@ export default function PurchasesPage(){
   if(r.error)setError(r.error.message);else setRows((r.data||[]) as Purchase[]);
  },[productId]);
  useEffect(()=>{void load()},[load]);
- useEffect(()=>{if(unit==="carton"&&suggestedWeight)setCartonWeight(suggestedWeight)},[unit,suggestedWeight]);
+ useEffect(()=>{if(unit==="carton")setCartonWeight(suggestedWeight)},[unit,suggestedWeight]);
  async function save(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setError("");setMessage("");
   try{
    if(!product)throw new Error("Choose a product.");
