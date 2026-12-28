@@ -12,7 +12,7 @@ export default function PurchasesPage(){
  const product=products.find(p=>p.id===productId);
  const suggestedWeight=useMemo(()=>{const n=(product?.name||"").toLowerCase();if(n.includes("titus"))return "20";if(n.includes("chicken")||n.includes("turkey"))return "10";return "";},[product]);
  const load=useCallback(async()=>{
-  const [p,r]=await Promise.all([db.from("products").select("id,name").order("name"),db.from("stock_purchases").select("id,product_id,product_name,purchase_date,quantity,unit,unit_weight_kg,total_cost_ngn").is("archived_at",null).order("purchase_date",{ascending:false}).limit(100)]);
+  const [p,r]=await Promise.all([db.from("products").select("id,name").is("archived_at",null).order("name"),db.from("stock_purchases").select("id,product_id,product_name,purchase_date,quantity,unit,unit_weight_kg,total_cost_ngn").is("archived_at",null).order("purchase_date",{ascending:false}).limit(100)]);
   if(p.error)setError(p.error.message);else{setProducts((p.data||[]) as Product[]);if(!productId&&p.data?.[0])setProductId(p.data[0].id);}
   if(r.error)setError(r.error.message);else setRows((r.data||[]) as Purchase[]);
  },[productId]);
