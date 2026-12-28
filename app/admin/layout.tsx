@@ -15,6 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Link href="/admin/reports">₦ <span>Monthly performance</span></Link>
         <Link href="/admin/products">▣ <span>Products & images</span></Link>
         <Link href="/admin/orders">▤ <span>Orders</span></Link>
+        <Link href="/admin/archive">▣ <span>Archive & history</span></Link>
         <Link href="/admin/payments">₦ <span>Payments</span></Link>
         <Link href="/admin/categories">▧ <span>Categories</span></Link>
         <Link href="/admin/settings">⚙ <span>Website settings</span></Link>
