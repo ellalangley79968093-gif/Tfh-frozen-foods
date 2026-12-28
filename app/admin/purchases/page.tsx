@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {createSupabaseBrowserClient} from "../../../lib/supabase/client";
 type Product={id:string;name:string};
-type Purchase={id:string;product_name:string;purchase_date:string;quantity:number;unit:string;unit_weight_kg:number|null;total_cost_ngn:number};
+type Purchase={id:string;product_id:string|null;product_name:string;purchase_date:string;quantity:number;unit:string;unit_weight_kg:number|null;total_cost_ngn:number};
 const db=createSupabaseBrowserClient();
 const money=(n:number)=>"₦"+Number(n||0).toLocaleString("en-NG",{maximumFractionDigits:2});
 export default function PurchasesPage(){
@@ -12,7 +12,7 @@ export default function PurchasesPage(){
  const product=products.find(p=>p.id===productId);
  const suggestedWeight=useMemo(()=>{const n=(product?.name||"").toLowerCase();if(n.includes("titus"))return "20";if(n.includes("chicken")||n.includes("turkey"))return "10";return "";},[product]);
  const load=useCallback(async()=>{
-  const [p,r]=await Promise.all([db.from("products").select("id,name").order("name"),db.from("stock_purchases").select("id,product_name,purchase_date,quantity,unit,unit_weight_kg,total_cost_ngn").is("archived_at",null).order("purchase_date",{ascending:false}).limit(100)]);
+  const [p,r]=await Promise.all([db.from("products").select("id,name").order("name"),db.from("stock_purchases").select("id,product_id,product_name,purchase_date,quantity,unit,unit_weight_kg,total_cost_ngn").is("archived_at",null).order("purchase_date",{ascending:false}).limit(100)]);
   if(p.error)setError(p.error.message);else{setProducts((p.data||[]) as Product[]);if(!productId&&p.data?.[0])setProductId(p.data[0].id);}
   if(r.error)setError(r.error.message);else setRows((r.data||[]) as Purchase[]);
  },[productId]);
@@ -51,7 +51,7 @@ export default function PurchasesPage(){
   </section>
   <section className="admin-panel" style={{marginTop:20}}>
    <h2 style={{marginTop:0}}>Purchase history</h2>
-   {!rows.length?<p className="admin-muted">No purchases recorded yet.</p>:<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",minWidth:500}}><thead><tr>{["Date","Product","Quantity received","Amount spent"].map(x=><th key={x} style={{textAlign:"left",padding:10,borderBottom:"1px solid #e2eaf0"}}>{x}</th>)}</tr></thead><tbody>{rows.map(r=><tr key={r.id}><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{r.purchase_date}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{r.product_name}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{Number(r.quantity).toLocaleString("en-NG")} {r.unit==="carton"?"carton(s)":"kg"}{r.unit==="carton"?" · "+Number(r.unit_weight_kg||0)+"kg each":""}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{money(r.total_cost_ngn)}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}><div style={{display:"flex",gap:6}}><button type="button" className="admin-button secondary" onClick={()=>startEdit(r as any)}>Edit</button><button type="button" className="admin-button danger" onClick={()=>void archivePurchase(r as any)}>Archive</button></div></td></tr>)}</tbody></table></div>}
+   {!rows.length?<p className="admin-muted">No purchases recorded yet.</p>:<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",minWidth:500}}><thead><tr>{["Date","Product","Quantity received","Amount spent"].map(x=><th key={x} style={{textAlign:"left",padding:10,borderBottom:"1px solid #e2eaf0"}}>{x}</th>)}</tr></thead><tbody>{rows.map(r=><tr key={r.id}><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{r.purchase_date}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{r.product_name}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{Number(r.quantity).toLocaleString("en-NG")} {r.unit==="carton"?"carton(s)":"kg"}{r.unit==="carton"?" · "+Number(r.unit_weight_kg||0)+"kg each":""}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}>{money(r.total_cost_ngn)}</td><td style={{padding:10,borderBottom:"1px solid #edf1f4"}}><div style={{display:"flex",gap:6}}><button type="button" className="admin-button secondary" onClick={()=>startEdit(r)}>Edit</button><button type="button" className="admin-button danger" onClick={()=>void archivePurchase(r)}>Archive</button></div></td></tr>)}</tbody></table></div>}
   </section>
  </div>;
 }
