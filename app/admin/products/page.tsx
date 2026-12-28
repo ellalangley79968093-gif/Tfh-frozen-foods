@@ -25,6 +25,7 @@ export default function AdminProductsPage() {
   const [busy,setBusy] = useState(false);
   const [message,setMessage] = useState("");
   const [error,setError] = useState("");
+  const [canArchive,setCanArchive] = useState(false);
 
   const load = useCallback(async () => {
     const [{data:p,error:pe},{data:c,error:ce}] = await Promise.all([
@@ -36,6 +37,7 @@ export default function AdminProductsPage() {
   },[supabase]);
 
   useEffect(()=>{ void load(); },[load]);
+  useEffect(()=>{void canManageArchive(supabase).then(setCanArchive)},[]);
 
   function startNew(){setModalOpen(true);setEditing(null);setForm(emptyForm);setFile(null);setGalleryFiles([]);setPreview("");setImageUrl("");setGalleryUrls(["",""]);setExistingImagePath(null);setMessage("");setError("");}
   function startEdit(p:Product){setModalOpen(true);setEditing(p.id);setForm({name:p.name,category_id:p.category_id||"",price_ngn:String(p.price_ngn),pack_size:p.pack_size||"",description:p.description||"",stock_quantity:String(p.stock_quantity),is_available:p.is_available});setFile(null);setGalleryFiles([]);setPreview(p.image_url||"");setImageUrl(p.image_url||"");setGalleryUrls(["",""]);setExistingImagePath(p.image_path);setMessage("");setError("");}
