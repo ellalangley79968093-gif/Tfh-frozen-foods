@@ -5,13 +5,17 @@ type Product={id:string;name:string;price_ngn:number;category_id:string|null;cat
 type Purchase={product_id:string|null;purchase_date:string;quantity:number;unit:string;unit_weight_kg:number|null;total_cost_ngn:number};
 const db=createSupabaseBrowserClient();const money=(n:number)=>"₦"+Number(n||0).toLocaleString("en-NG",{maximumFractionDigits:2});
 const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Lagos"});
-function parseSaleQuantity(raw:string){const s=raw.trim().toLowerCase();if(!s) return null;let n:number|null=null;
- if(/^(half|half\s+.+)$/.test(s)) n=0.5;else if(/^(quarter|quarter\s+.+)$/.test(s)) n=0.25;else if(s.includes("one and a half")) n=1.5;else {const m=s.match(/\d+(?:\.\d+)?/);if(m)n=Number(m[0]);}
+function parseSaleQuantity(raw:string){const s=raw.trim().toLowerCase();if(!s)return null;let n:number|null=null;
+ const words:Record<string,number>={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+ if(s==="full"||s.startsWith("full "))n=1;
+ else if(s==="half"||s.startsWith("half "))n=0.5;
+ else if(s==="quarter"||s.startsWith("quarter "))n=0.25;
+ else {const half=s.match(/^(one|two|three|four|five) and a half\b/);const numeric=s.match(/\d+(?:\.\d+)?/);const word=s.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/);if(half)n=words[half[1]]+0.5;else if(numeric)n=Number(numeric[0]);else if(word)n=words[word[1]];}
  if(n===null||!Number.isFinite(n)||n<=0)return null;
- if(/\b(gram|grams|g)\b/.test(s)) n=n/1000;
+ if(/(?:\bgrams?\b|g\b)/.test(s))n=n/1000;
  return n;
 }
-function isKilogramQuantity(raw:string){return /\b(kg|kilogram|kilograms|gram|grams|g)\b/i.test(raw);}
+function isKilogramQuantity(raw:string){return /(?:\bkg\b|\bkilograms?\b|\bgrams?\b|g\b)/i.test(raw);}
 export default function OfflineSalesPage(){
  const [products,setProducts]=useState<Product[]>([]);const [purchases,setPurchases]=useState<Purchase[]>([]);
  const [productId,setProductId]=useState("");const [quantity,setQuantity]=useState("1 kg");const [unitPrice,setUnitPrice]=useState("");const [date,setDate]=useState(today());const [method,setMethod]=useState("cash");const [customer,setCustomer]=useState("");const [phone,setPhone]=useState("");const [note,setNote]=useState("");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const [error,setError]=useState("");
