@@ -21,10 +21,10 @@ export default function MonthlyReportsPage(){
  const load=useCallback(async()=>{
   setLoading(true);setError("");
   const [s,o,p,e]=await Promise.all([
-   db.from("sales_ledger").select("id,sale_date,product_id,product_name,quantity,total_ngn,unit_cost_ngn").gte("sale_date",from).lte("sale_date",to).is("order_id",null).order("sale_date"),
-   db.from("orders").select("id,order_number,created_at,product_subtotal_ngn,delivery_fee_ngn").eq("payment_status","verified").gte("created_at",from+"T00:00:00+01:00").lte("created_at",to+"T23:59:59+01:00").order("created_at"),
-   db.from("stock_purchases").select("id,product_id,purchase_date,product_name,quantity,unit,unit_weight_kg,total_cost_ngn").lte("purchase_date",to).order("purchase_date"),
-   db.from("business_expenses").select("id,expense_date,description,category,amount_ngn").gte("expense_date",from).lte("expense_date",to).order("expense_date")
+   db.from("sales_ledger").select("id,sale_date,product_id,product_name,quantity,total_ngn,unit_cost_ngn").gte("sale_date",from).lte("sale_date",to).is("order_id",null).is("archived_at",null).order("sale_date"),
+   db.from("orders").select("id,order_number,created_at,product_subtotal_ngn,delivery_fee_ngn").eq("payment_status","verified").is("archived_at",null).gte("created_at",from+"T00:00:00+01:00").lte("created_at",to+"T23:59:59+01:00").order("created_at"),
+   db.from("stock_purchases").select("id,product_id,purchase_date,product_name,quantity,unit,unit_weight_kg,total_cost_ngn").lte("purchase_date",to).is("archived_at",null).order("purchase_date"),
+   db.from("business_expenses").select("id,expense_date,description,category,amount_ngn").gte("expense_date",from).lte("expense_date",to).is("archived_at",null).order("expense_date")
   ]);
   const issue=s.error||o.error||p.error||e.error;
   if(issue)setError(issue.message);
