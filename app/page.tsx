@@ -27,7 +27,7 @@ export default async function Home() {
   let storefrontCategories = categories;
   try {
     const db = await createSupabaseServerClient();
-    const { data } = await db.from("product_categories").select("name,slug,description,image_url").eq("is_active", true).order("sort_order");
+    const { data } = await db.from("product_categories").select("name,slug,description,image_url").eq("is_active", true).is("archived_at",null).order("sort_order");
     if (data?.length) storefrontCategories = data.map((item) => {
       const fallback = categories.find((category) => category.name.toLowerCase() === item.name.toLowerCase() || category.name.toLowerCase().replaceAll(" ", "-") === item.slug)?.image;
       return { name: item.name, note: item.description || categories.find((category) => category.name.toLowerCase() === item.name.toLowerCase())?.note || "Browse our range", image: item.image_url || fallback || categories[0].image };
