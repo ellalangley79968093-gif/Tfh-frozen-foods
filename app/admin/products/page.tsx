@@ -28,7 +28,7 @@ export default function AdminProductsPage() {
   const load = useCallback(async () => {
     const [{data:p,error:pe},{data:c,error:ce}] = await Promise.all([
       supabase.from("products").select("*").is("archived_at",null).order("created_at",{ascending:false}),
-      supabase.from("product_categories").select("id,name,slug").eq("is_active",true).order("sort_order")
+      supabase.from("product_categories").select("id,name,slug").eq("is_active",true).is("archived_at",null).order("sort_order")
     ]);
     if(pe) setError(pe.message); else setProducts((p||[]) as Product[]);
     if(ce) setError(ce.message); else setCategories((c||[]) as Category[]);
