@@ -27,7 +27,7 @@ export default function AdminProductsPage() {
 
   const load = useCallback(async () => {
     const [{data:p,error:pe},{data:c,error:ce}] = await Promise.all([
-      supabase.from("products").select("*").order("created_at",{ascending:false}),
+      supabase.from("products").select("*").is("archived_at",null).order("created_at",{ascending:false}),
       supabase.from("product_categories").select("id,name,slug").eq("is_active",true).order("sort_order")
     ]);
     if(pe) setError(pe.message); else setProducts((p||[]) as Product[]);
@@ -88,19 +88,21 @@ export default function AdminProductsPage() {
   }
 
   async function removeProduct(p:Product){
-    if(!window.confirm(`Delete ${p.name}? This cannot be undone.`)) return;
+    const reason=window.prompt(`Why are you archiving ${p.name}?`,"No longer selling / entered in error");
+    if(reason===null)return;
+    if(!window.confirm(`Move ${p.name} to Archived Records? It will not be permanently deleted and its images will be kept.`))return;
     setError("");setMessage("");
-    const {error:deleteError}=await supabase.from("products").delete().eq("id",p.id);
-    if(deleteError){setError(deleteError.message);return;}
-    if(p.image_path) await supabase.storage.from("product-images").remove([p.image_path]);
-    setMessage(`${p.name} deleted.`);await load();
+    const {data:{user}}=await supabase.auth.getUser();
+    const {error:archiveError}=await supabase.from("products").update({archived_at:new Date().toISOString(),archived_by:user?.id||null,archive_reason:reason.trim()||"Archived by administrator"}).eq("id",p.id);
+    if(archiveError){setError(archiveError.message);return;}
+    setMessage(`${p.name} moved to Archived Records. You can restore it from the Archive page.`);await load();
   }
 
   return <div>
     <header className="admin-page-head"><div><p className="admin-kicker">STORE CATALOGUE</p><h1>Products & images</h1><p className="admin-subtitle">Add products, change prices, update stock and upload photos from your phone.</p></div><button className="admin-button" onClick={startNew}>＋ Add product</button></header>
     {message&&<div className="admin-alert">{message}</div>}{error&&<div className="admin-alert admin-error">{error}</div>}
     <section className="admin-panel" style={{marginBottom:20}}><div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap",alignItems:"center"}}><div><b>{products.length} products</b><p className="admin-muted">Images are stored in Supabase automatically when you upload them here.</p></div><button className="admin-button secondary" onClick={()=>void load()}>Refresh list</button></div></section>
-    <section className="admin-panel">{categories.map(category=>{const items=products.filter(p=>p.category_id===category.id);return <div key={category.id} style={{marginBottom:24}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:10}}><h2 style={{margin:0}}>{category.name}</h2><span className="admin-muted">{items.length} products</span></div><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>IMAGE</th><th>PRODUCT</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>{items.map(p=><tr key={p.id}><td>{p.image_url?<img className="admin-product-thumb" src={p.image_url} alt={p.name}/>:<div className="admin-product-thumb" style={{display:"grid",placeItems:"center"}}>❄</div>}</td><td><b>{p.name}</b><div className="admin-muted">{p.pack_size||"No pack size"}</div></td><td>₦{Number(p.price_ngn).toLocaleString("en-NG")}</td><td>{p.stock_quantity}</td><td>{p.is_available?"Available":"Hidden"}</td><td><div style={{display:"flex",gap:7}}><button className="admin-button secondary" onClick={()=>startEdit(p)}>Edit</button><button className="admin-button danger" onClick={()=>void removeProduct(p)}>Delete</button></div></td></tr>)}{!items.length&&<tr><td colSpan={6} className="admin-muted">No products in this category yet.</td></tr>}</tbody></table></div></div>})}</section>
+    <section className="admin-panel">{categories.map(category=>{const items=products.filter(p=>p.category_id===category.id);return <div key={category.id} style={{marginBottom:24}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,marginBottom:10}}><h2 style={{margin:0}}>{category.name}</h2><span className="admin-muted">{items.length} products</span></div><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>IMAGE</th><th>PRODUCT</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>{items.map(p=><tr key={p.id}><td>{p.image_url?<img className="admin-product-thumb" src={p.image_url} alt={p.name}/>:<div className="admin-product-thumb" style={{display:"grid",placeItems:"center"}}>❄</div>}</td><td><b>{p.name}</b><div className="admin-muted">{p.pack_size||"No pack size"}</div></td><td>₦{Number(p.price_ngn).toLocaleString("en-NG")}</td><td>{p.stock_quantity}</td><td>{p.is_available?"Available":"Hidden"}</td><td><div style={{display:"flex",gap:7}}><button className="admin-button secondary" onClick={()=>startEdit(p)}>Edit</button><button className="admin-button danger" onClick={()=>void removeProduct(p)}>Archive</button></div></td></tr>)}{!items.length&&<tr><td colSpan={6} className="admin-muted">No products in this category yet.</td></tr>}</tbody></table></div></div>})}</section>
     {modalOpen&&<div className="admin-modal-backdrop"><div className="admin-modal"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}><h2>{editing?"Edit product":"Add a product"}</h2><button className="admin-button secondary" type="button" onClick={()=>setModalOpen(false)}>Close</button></div><form onSubmit={saveProduct}>
       <div className="admin-form-grid">
         <label className="admin-field">Product name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="e.g. Chicken Wings"/></label>
