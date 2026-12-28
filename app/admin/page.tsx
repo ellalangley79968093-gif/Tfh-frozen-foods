@@ -10,12 +10,12 @@ export default async function AdminDashboardPage() {
   if (!adminRecord) redirect("/admin/login");
 
   const [{count:products},{count:orders},{count:categories},{count:paidOrders},{count:pendingOrders},{count:purchases}] = await Promise.all([
-    supabase.from("products").select("*",{count:"exact",head:true}),
-    supabase.from("orders").select("*",{count:"exact",head:true}),
-    supabase.from("product_categories").select("*",{count:"exact",head:true}),
-    supabase.from("orders").select("*",{count:"exact",head:true}).eq("payment_status","verified"),
-    supabase.from("orders").select("*",{count:"exact",head:true}).eq("payment_status","pending"),
-    supabase.from("stock_purchases").select("*",{count:"exact",head:true})
+    supabase.from("products").select("*",{count:"exact",head:true}).is("archived_at",null),
+    supabase.from("orders").select("*",{count:"exact",head:true}).is("archived_at",null),
+    supabase.from("product_categories").select("*",{count:"exact",head:true}).is("archived_at",null),
+    supabase.from("orders").select("*",{count:"exact",head:true}).is("archived_at",null).eq("payment_status","verified"),
+    supabase.from("orders").select("*",{count:"exact",head:true}).is("archived_at",null).eq("payment_status","pending"),
+    supabase.from("stock_purchases").select("*",{count:"exact",head:true}).is("archived_at",null)
   ]);
   const cards=[["Products",products??0,"Manage catalogue","/admin/products"],["Orders",orders??0,"View customer orders","/admin/orders"],["Categories",categories??0,"Manage shop categories","/admin/categories"],["Paid orders",paidOrders??0,"Verified payments","/admin/payments"],["Awaiting payment",pendingOrders??0,"Payment status","/admin/payments"],["Purchases",purchases??0,"Record stock costs","/admin/purchases"],["Monthly performance","→","Sales, purchases & expenses","/admin/reports"]];
   return <div>
