@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useState} from "react";
 import {createSupabaseBrowserClient} from "../../../lib/supabase/client";
 import PrintOrderReceipt from "../../../components/print-order-receipt";
-type Order={id:string;archived_at?:string|null;order_number:string;created_at:string;customer_name:string;customer_phone:string;customer_email:string|null;delivery_address:string;delivery_area:string|null;delivery_instructions:string|null;product_subtotal_ngn:number;delivery_fee_ngn:number;total_order_value_ngn:number;amount_paid_ngn:number;status:string;payment_status:string;customer_note:string|null;admin_note:string|null};
+type Order={id:string;archived_at?:string|null;order_number:string;created_at:string;updated_at:string;customer_name:string;customer_phone:string;customer_email:string|null;delivery_address:string;delivery_area:string|null;delivery_instructions:string|null;product_subtotal_ngn:number;delivery_fee_ngn:number;total_order_value_ngn:number;amount_paid_ngn:number;status:string;payment_status:string;customer_note:string|null;admin_note:string|null};
 type Item={id:string;order_id:string;product_name:string;quantity:number;unit_price_ngn:number;line_total_ngn:number;product_image_url:string|null};
 const db=createSupabaseBrowserClient();const money=(n:number)=>"₦"+Number(n||0).toLocaleString("en-NG");
 const statuses=[["pending_payment","Awaiting payment"],["paid","Paid"],["processing","Processing"],["ready","Ready for dispatch"],["dispatched","Dispatched"],["delivered","Delivered"],["cancelled","Cancelled"]];
