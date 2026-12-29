@@ -28,7 +28,7 @@ export default function DailyAccountsPage(){
    offlineIds.length?db.from("sales_ledger").select("id,sale_group_id,product_name,quantity,quantity_label,unit_price_ngn,total_ngn").eq("sale_date",date):Promise.resolve({data:[],error:null} as any)
   ]);
   if(oi.error||sl.error)setError(oi.error?.message||sl.error?.message||"Could not load product lines.");
-  for(const item of (oi.data||[]) as any[]){(next[item.order_id] ||= []).push({id:item.id,product_name:item.product_name,quantity:Number(item.quantity),unit_price_ngn:Number(item.unit_price_ngn),total_ngn:Number(item.line_total_ngn),unit_label:"units"});}
+  for(const item of (oi.data||[]) as any[]){(next[item.order_id] ||= []).push({id:item.id,product_name:item.product_name,quantity:Number(item.quantity),quantity_label:null,unit_price_ngn:Number(item.unit_price_ngn),total_ngn:Number(item.line_total_ngn),unit_label:"units"});}
   for(const item of (sl.data||[]) as any[]){const key=item.sale_group_id||item.id;(next[key] ||= []).push({id:item.id,product_name:item.product_name,quantity:Number(item.quantity),quantity_label:item.quantity_label||null,unit_price_ngn:Number(item.unit_price_ngn),total_ngn:Number(item.total_ngn),unit_label:""});}
   setLines(next);setLoading(false);
  },[date]);
