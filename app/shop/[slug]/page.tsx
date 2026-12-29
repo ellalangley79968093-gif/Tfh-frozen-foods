@@ -5,14 +5,14 @@ import ProductCard from "../../../components/product-card";
 import Icon, { type IconName } from "../../../components/icon";
 
 const categoryDetails: Record<string,{icon:IconName;description:string}> = {
- chicken:{icon:"truck",description:"Our frozen chicken cuts and portions."},
- turkey:{icon:"truck",description:"Turkey portions for family meals and special occasions."},
- fish:{icon:"snowflake",description:"Explore our selection of frozen fish."},
- seafood:{icon:"snowflake",description:"Discover our seafood range."},
- sausages:{icon:"heart",description:"Quick and tasty frozen options."},
- "goat-meat":{icon:"heart",description:"Goat meat, including dried goat meat."},
- beef:{icon:"🥩",description:"Beef and cow-meat cuts, including dry cow meat."},
- eggs:{icon:"heart",description:"A kitchen essential."}
+ chicken:{icon:"drumstick",description:"Our frozen chicken cuts and portions."},
+ turkey:{icon:"drumstick",description:"Turkey portions for family meals and special occasions."},
+ fish:{icon:"fish",description:"Explore our selection of frozen fish."},
+ seafood:{icon:"shrimp",description:"Discover our seafood range."},
+ sausages:{icon:"sausage",description:"Quick and tasty frozen options."},
+ "goat-meat":{icon:"beef",description:"Goat meat, including dried goat meat."},
+ beef:{icon:"beef",description:"Beef and cow-meat cuts, including dry cow meat."},
+ eggs:{icon:"egg",description:"A kitchen essential."}
 };
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
  const {slug}=await params;const supabase=await createSupabaseServerClient();
