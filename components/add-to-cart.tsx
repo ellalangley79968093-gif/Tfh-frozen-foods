@@ -12,7 +12,7 @@ export default function AddToCart({product}:{product:CartProduct}){
    onClick={()=>{if(!added)cart.add(product);}}
    aria-live="polite"
    aria-label={added?`${product.name} added to cart, quantity ${quantity}`:`Add ${product.name} to cart`}
-  >{added?"Added to cart":"Add to cart"} <span aria-hidden="true">{added?"✓":"＋"}</span></button>
+  >{added?`Added to cart · ${quantity}`:"Add to cart"} <span aria-hidden="true">{added?"✓":"＋"}</span></button>
   {added&&<div className="product-quantity-control" aria-label={product.name+" quantity"}>
    <button type="button" onClick={()=>cart.setQuantity(product.id,quantity-1)} aria-label={"Decrease "+product.name+" quantity"}>−</button>
    <output aria-live="polite" aria-label="Quantity">{quantity}</output>
