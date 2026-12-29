@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {createSupabaseBrowserClient} from "../../../lib/supabase/client";
+import Icon from "../../../components/icon";
 type Review={id:string;customer_name:string;rating:number;review_text:string;status:string;created_at:string};
 export default function AdminReviewsPage(){const [rows,setRows]=useState<Review[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [busy,setBusy]=useState("");
  async function load(){setLoading(true);const db=createSupabaseBrowserClient();const {data,error}=await db.from("customer_reviews").select("*").is("archived_at",null).order("created_at",{ascending:false});if(error)setError(error.message);else setRows(data||[]);setLoading(false)}
