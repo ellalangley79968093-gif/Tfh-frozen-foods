@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "../components/cart-context";
-import WhatsAppHelp from "../components/whatsapp-help";
+import StorefrontWhatsAppHelp from "../components/storefront-whatsapp-help";
 
 export const metadata: Metadata = {
   title: "TFH Frozen Food | Fresh. Frozen. Trusted.",
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><CartProvider>{children}<WhatsAppHelp /></CartProvider></body></html>;
+  return <html lang="en"><body><CartProvider>{children}<StorefrontWhatsAppHelp /></CartProvider></body></html>;
 }
