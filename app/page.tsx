@@ -28,7 +28,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
   </Link>;
 }
 export default async function Home() {
-  let categories: { name: string; slug: string; description: string | null }[] = [];
+  let categories: { id: string; name: string; slug: string; description: string | null }[] = [];
   let products: { id: string; name: string; category_id: string; image_url: string | null; sort_order: number }[] = [];
   let extraImages: { product_id: string; image_url: string; sort_order: number }[] = [];
   try {
@@ -47,6 +47,7 @@ export default async function Home() {
   } catch {
     // Keep the storefront layout intact if the catalogue is temporarily unavailable.
   }
+  if (!categories.length) categories = ["chicken","turkey","fish","seafood","sausages","goat-meat","beef","eggs"].map((slug) => ({ id: slug, slug, name: slug === "goat-meat" ? "Goat Meat" : slug.charAt(0).toUpperCase() + slug.slice(1), description: null }));
   const imageForCategory = (categoryId: string, slug: string) => {
     const product = products.find((item) => item.category_id === categoryId && item.image_url);
     if (product?.image_url) return product.image_url;
