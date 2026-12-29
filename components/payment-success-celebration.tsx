@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "./icon";
 
 type ConfettiPiece = { left: number; delay: number; duration: number; drift: number; rotate: number; color: string; shape: "strip" | "dot" };
 
@@ -40,7 +41,7 @@ export default function PaymentSuccessCelebration({ orderReference }: { orderRef
         <a className="brand" href="/"><span className="brand-mark">TFH</span><span className="brand-copy"><strong>THE FARM HOUSE</strong><small>FROZEN FOOD</small></span></a>
       </header>
       <section className="catalogue-heading" style={{ position: "relative", zIndex: 2, maxWidth: 760, margin: "auto", paddingTop: "clamp(76px,12vh,140px)", paddingBottom: 100, textAlign: "center" }}>
-        <div aria-hidden="true" style={{ width: 92, height: 92, borderRadius: "50%", margin: "0 auto 26px", display: "grid", placeItems: "center", background: "linear-gradient(145deg,#6bd6fa,#1598c8)", color: "#062033", fontSize: 46, boxShadow: "0 0 0 12px rgba(85,200,242,.10),0 0 60px rgba(85,200,242,.35)" }}>✓</div>
+        <div aria-hidden="true" style={{ width: 92, height: 92, borderRadius: "50%", margin: "0 auto 26px", display: "grid", placeItems: "center", background: "linear-gradient(145deg,#6bd6fa,#1598c8)", color: "#062033", fontSize: 46, boxShadow: "0 0 0 12px rgba(85,200,242,.10),0 0 60px rgba(85,200,242,.35)" }}><Icon name="check" size={48}/></div>
         <p className="eyebrow" style={{ color: "#65cef4", letterSpacing: ".22em" }}>PAYMENT CONFIRMED</p>
         <h1 style={{ color: "#fff", fontSize: "clamp(42px,8vw,68px)", lineHeight: 1.08, margin: "18px 0" }}>Congratulations!</h1>
         <p style={{ color: "#e5f1f7", fontSize: "clamp(19px,3vw,25px)", lineHeight: 1.5 }}>Your payment was successful. Thank you for shopping with The Farm House Frozen Food.</p>
