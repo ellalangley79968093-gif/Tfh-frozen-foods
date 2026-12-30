@@ -454,3 +454,48 @@ body{background:linear-gradient(135deg,#fbfcff,#eef2fc 48%,#f8faff);color:#00174
 .product-quantity-control button:hover{background:#e1e9fb;border-color:#35569F}
 .product-quantity-control output{color:#00174A}
 ::selection{background:#A3BDF5;color:#00174A}
+
+
+/* TFH stronger brand finish: make the floating frozen icon clearly visible and deepen the brand colours. */
+.hero-frozen-backdrop{
+  color:rgba(53,86,159,.78)!important;
+  opacity:1;
+  font-weight:900;
+  -webkit-text-stroke:1.5px #35569F;
+  text-shadow:0 5px 0 rgba(0,23,74,.16),0 12px 30px rgba(0,23,74,.28);
+  animation:tfh-frozen-visible 7s ease-in-out infinite!important;
+  z-index:3;
+}
+@keyframes tfh-frozen-visible{
+  0%,100%{transform:translate(-50%,-50%) translateY(5px) rotate(-8deg);opacity:.78}
+  50%{transform:translate(-50%,-50%) translateY(-9px) rotate(8deg);opacity:1}
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 82% 45%,rgba(163,189,245,.58),transparent 43%),
+    linear-gradient(118deg,#e7edfc 0%,#f8faff 42%,#dce6fb 100%)!important;
+}
+.header-cta,.button-primary,.product-order.product-add-button{
+  background:linear-gradient(135deg,#35569F 0%,#00174A 100%)!important;
+  border-color:#00174A!important;
+  color:#fff!important;
+  box-shadow:0 9px 24px rgba(0,23,74,.32)!important;
+}
+.header-cta:hover,.button-primary:hover,.product-order.product-add-button:hover{
+  background:linear-gradient(135deg,#00174A 0%,#35569F 100%)!important;
+}
+.eyebrow,.text-link,.nav-shop summary span,.product-price,.category-switcher>span{
+  color:#24478f!important;
+  font-weight:800!important;
+}
+.category-arrow,.benefit-icon,.hero-brand-mark,.about-emblem{
+  border-color:#35569F!important;
+  color:#24478f!important;
+}
+.hero-orbit-ring{border-color:rgba(53,86,159,.48)!important}
+.hero-orbit-ring:after{background:#35569F!important;box-shadow:0 0 12px rgba(0,23,74,.65)!important}
+.tfh-whatsapp-float{
+  background:linear-gradient(135deg,#35569F 0%,#00174A 100%)!important;
+  border:2px solid #00174A!important;
+  box-shadow:0 14px 34px rgba(0,23,74,.38)!important;
+}
