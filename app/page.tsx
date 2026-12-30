@@ -1,139 +1,60 @@
 import Link from "next/link";
 import StoreSocialLinks from "../components/store-social-links";
-import Icon from "../components/icon";
 import { createSupabaseServerClient } from "../lib/supabase/server";
 
-const categoryCopy: Record<string, string> = {
-  chicken: "Chicken cuts and portions for everyday meals.",
-  turkey: "Quality turkey portions for family cooking.",
-  fish: "A selection of frozen fish favourites.",
-  seafood: "Seafood choices for a variety of dishes.",
-  sausages: "Convenient options for quick, satisfying meals.",
-  "goat-meat": "Goat meat for traditional and everyday dishes.",
-  beef: "Beef cuts and kitchen essentials.",
-  eggs: "A kitchen essential for every home.",
-};
-const stockImages: Record<string, string> = {
-  beef: "https://images.pexels.com/photos/112781/pexels-photo-112781.jpeg?cs=srgb&dl=pexels-markusspiske-112781.jpg&fm=jpg",
-};
+const categories = [
+  { name: "Chicken", note: "Everyday favourites", image: "https://aviagen.com/assets/Product_Hero/2024/ProductHeroBird_800x700_Ross308__ScaleMaxWidthWzgwMF0.png" },
+  { name: "Turkey", note: "For special meals", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Living_turkey.jpg" },
+  { name: "Fish", note: "Frozen fish favourites", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Frozen_fish_in_ice1.jpg?width=700" },
+  { name: "Seafood", note: "A taste of the sea", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pacific_white_shrimp.jpg" },
+  { name: "Sausages", note: "Quick and tasty", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sausages.jpg?width=700" },
+  { name: "Goat meat", note: "Fresh and dried goat meat", image: "https://herdhealth.com/wp-content/uploads/2025/04/RAFA-4-768x432.png" },
+  { name: "Beef", note: "Beef and cow-meat cuts", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cattle_on_a_farm%2C_Nigeria.jpg?width=700" },
+  { name: "Eggs", note: "Kitchen essentials", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_in_carton.jpg?width=700" },
+];
 const steps = [
-  { number: "01", title: "Choose your products", description: "Browse the range, compare pack sizes and add what you need to your cart." },
-  { number: "02", title: "Place your order", description: "Review your order details and follow the secure checkout process." },
-  { number: "03", title: "Receive your delivery", description: "We deliver within Abuja. Delivery charges are paid separately on arrival." },
+  ["01", "Choose your products", "Browse our range and add your favourites to your cart."],
+  ["02", "Pay for your products", "Pay the full product amount securely before dispatch."],
+  ["03", "Receive your delivery", "We deliver within Abuja. Pay the delivery fee separately upon arrival."],
 ];
 function Brand({ footer = false }: { footer?: boolean }) {
-  return <Link className={`brand ${footer ? "brand-footer" : ""}`} href="/" aria-label="The Farm House Frozen Food home">
+  return <a className={`brand ${footer ? "brand-footer" : ""}`} href="/" aria-label="The Farm House Frozen Food home">
     <span className="brand-mark" aria-hidden="true">TFH</span>
     <span className="brand-copy"><strong>THE FARM HOUSE</strong><small>FROZEN FOOD</small></span>
-  </Link>;
+  </a>;
 }
 export default async function Home() {
-  let categories: { id: string; name: string; slug: string; description: string | null }[] = [];
-  let products: { id: string; name: string; category_id: string; image_url: string | null; sort_order: number }[] = [];
-  let extraImages: { product_id: string; image_url: string; sort_order: number }[] = [];
+  let storefrontCategories = categories;
   try {
     const db = await createSupabaseServerClient();
-    const [categoryResult, productResult] = await Promise.all([
-      db.from("product_categories").select("id,name,slug,description").eq("is_active", true).is("archived_at", null).order("sort_order"),
-      db.from("products").select("id,name,category_id,image_url,sort_order").eq("is_available", true).is("archived_at", null).order("sort_order"),
-    ]);
-    categories = categoryResult.data || [];
-    products = productResult.data || [];
-    const productIds = products.map((product) => product.id);
-    if (productIds.length) {
-      const { data } = await db.from("product_images").select("product_id,image_url,sort_order").in("product_id", productIds).is("archived_at", null).order("sort_order");
-      extraImages = data || [];
-    }
-  } catch {
-    // Keep the storefront layout intact if the catalogue is temporarily unavailable.
-  }
-  if (!categories.length) categories = ["chicken","turkey","fish","seafood","sausages","goat-meat","beef","eggs"].map((slug) => ({ id: slug, slug, name: slug === "goat-meat" ? "Goat Meat" : slug.charAt(0).toUpperCase() + slug.slice(1), description: null }));
-  const imageForCategory = (categoryId: string, slug: string) => {
-    const product = products.find((item) => item.category_id === categoryId && item.image_url);
-    if (product?.image_url) return product.image_url;
-    const productWithGallery = products.find((item) => item.category_id === categoryId && extraImages.some((photo) => photo.product_id === item.id));
-    if (productWithGallery) return extraImages.find((photo) => photo.product_id === productWithGallery.id)?.image_url || stockImages[slug] || null;
-    return stockImages[slug] || null;
-  };
-  const chickenCategory = categories.find((category) => category.slug === "chicken");
-  const heroImage = chickenCategory ? imageForCategory(chickenCategory.id, chickenCategory.slug) : null;
-  const fishCategory = categories.find((category) => category.slug === "fish");
-  const fishImage = fishCategory ? imageForCategory(fishCategory.id, fishCategory.slug) : null;
-  const turkeyCategory = categories.find((category) => category.slug === "turkey");
-  const turkeyImage = turkeyCategory ? imageForCategory(turkeyCategory.id, turkeyCategory.slug) : null;
-
-  return <main className="tfh-storefront">
-    <div className="tfh-announcement">QUALITY FROZEN FOOD <span>•</span> PROUDLY SERVING ABUJA</div>
-    <header className="tfh-header">
+    const { data } = await db.from("product_categories").select("name,slug,description,image_url").eq("is_active", true).is("archived_at",null).order("sort_order");
+    if (data?.length) storefrontCategories = data.map((item) => {
+      const fallback = categories.find((category) => category.name.toLowerCase() === item.name.toLowerCase() || category.name.toLowerCase().replaceAll(" ", "-") === item.slug)?.image;
+      return { name: item.name, note: item.description || categories.find((category) => category.name.toLowerCase() === item.name.toLowerCase())?.note || "Browse our range", image: item.image_url || fallback || categories[0].image };
+    });
+  } catch { /* Keep the built-in category images if the public catalogue is unavailable. */ }
+  return <main>
+    <div className="announcement">❄ QUALITY FROZEN FOOD · PROUDLY SERVING ABUJA ❄</div>
+    <header className="site-header">
       <Brand />
-      <nav className="tfh-nav" aria-label="Main navigation">
-        <Link href="/" aria-current="page">Home</Link>
-        <Link href="/shop/chicken">Shop</Link>
-        <Link href="/about">About us</Link>
-        <a href="#contact">Contact</a>
+      <nav className="desktop-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <details className="nav-shop"><summary>Shop <span>⌄</span></summary><div className="nav-dropdown">
+          <a href="/shop/chicken">Chicken</a><a href="/shop/turkey">Turkey</a><a href="/shop/fish">Fish</a><a href="/shop/seafood">Seafood</a><a href="/shop/sausages">Sausages</a><a href="/shop/goat-meat">Goat Meat</a><a href="/shop/beef">Beef</a><a href="/shop/eggs">Eggs</a>
+        </div></details>
+        <Link href="/about">About us</Link><a href="#contact">Contact us</a><a href="#find-us">Find us</a>
       </nav>
-      <div className="tfh-header-actions">
-        <Link className="tfh-cart-link" href="/cart">View cart</Link>
-        <a className="tfh-header-cta" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Order on WhatsApp</a>
-      </div>
+      <a className="header-cta" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Order on WhatsApp <span>↗</span></a>
     </header>
-
-    <section className="tfh-hero">
-      <div className="tfh-hero-copy">
-        <p className="tfh-kicker">THE FARM HOUSE FROZEN FOOD</p>
-        <h1>Quality frozen food for <span>everyday living.</span></h1>
-        <p className="tfh-hero-description">Shop carefully selected chicken, turkey, fish, seafood and more. Good food choices, a straightforward order and helpful service from start to delivery.</p>
-        <div className="tfh-hero-actions">
-          <Link className="tfh-button tfh-button-primary" href="#shop">Explore the range</Link>
-          <a className="tfh-text-link" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Speak with our team</a>
-        </div>
-        <div className="tfh-trust-line"><span><Icon name="check" size={15}/> Quality products</span><span><Icon name="check" size={15}/> Carefully handled</span><span><Icon name="check" size={15}/> Abuja delivery</span></div>
-      </div>
-      <div className="tfh-hero-visual">
-        {heroImage ? <img className="tfh-hero-main-image" src={heroImage} alt="Chicken products available from The Farm House Frozen Food" fetchPriority="high"/> : <div className="tfh-hero-image-pending">Product photography will appear here</div>}
-        <div className="tfh-hero-caption"><span>THE FARM HOUSE</span><strong>Quality you can count on.</strong></div>
-        {fishImage && <div className="tfh-hero-secondary tfh-hero-fish"><img src={fishImage} alt="Fish selection" loading="lazy"/></div>}
-        {turkeyImage && <div className="tfh-hero-secondary tfh-hero-turkey"><img src={turkeyImage} alt="Turkey selection" loading="lazy"/></div>}
-      </div>
+    <section className="hero">
+      <div className="hero-copy"><p className="eyebrow">FRESH. FROZEN. TRUSTED.</p><h1>Good food starts with <em>good choices.</em></h1><p className="hero-description">Quality frozen proteins for the meals you love. Shop with confidence from The Farm House Frozen Food.</p><div className="hero-actions"><a className="button button-primary" href="#shop">Explore our range <span>→</span></a><a className="text-link" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Chat with us <span>↗</span></a></div><div className="trust-row"><span>✓ Carefully handled</span><span>✓ Quality products</span><span>✓ Abuja delivery</span></div></div>
+      <div className="hero-art" aria-label="Animated frozen food illustration"><div className="art-circle art-circle-one" /><div className="art-circle art-circle-two" /><div className="hero-frozen-backdrop" aria-hidden="true">❄</div><div className="hero-orbit-rings" aria-hidden="true"><span className="hero-orbit-ring hero-orbit-ring-back" /><span className="hero-orbit-ring hero-orbit-ring-middle" /><span className="hero-orbit-ring hero-orbit-ring-front" /></div><div className="food-card food-card-main"><div className="hero-brand-lockup"><span className="hero-brand-mark">TFH</span><b>THE FARM HOUSE</b><small>FROZEN FOOD</small></div></div><div className="fresh-stamp"><span>❄</span> GOODNESS<br/>IN EVERY<br/>ORDER</div></div>
     </section>
-
-    <section className="tfh-service-strip" aria-label="Store services">
-      <div><Icon name="check" size={19}/><span><strong>Quality selection</strong><small>Products chosen with care</small></span></div>
-      <div><Icon name="truck" size={20}/><span><strong>Abuja delivery</strong><small>Convenient delivery to your door</small></span></div>
-      <div><Icon name="phone" size={19}/><span><strong>Helpful support</strong><small>Talk to us about your order</small></span></div>
-    </section>
-
-    <section className="tfh-section tfh-shop-section" id="shop">
-      <div className="tfh-section-heading"><div><p className="tfh-kicker">SHOP BY CATEGORY</p><h2>Find what your kitchen <span>needs.</span></h2></div><p>Browse our product range and find the frozen food essentials you are looking for.</p></div>
-      <div className="tfh-category-grid">
-        {categories.map((category) => {
-          const image = imageForCategory(category.id, category.slug);
-          return <Link className="tfh-category-card" key={category.id} href={`/shop/${category.slug}`}>
-            <div className={`tfh-category-image ${image ? "" : "is-image-pending"}`}>
-              {image ? <img src={image} alt={category.name + " products"} loading="lazy" decoding="async"/> : <span>Product photography needed</span>}
-            </div>
-            <div className="tfh-category-info"><div><h3>{category.name}</h3><p>{category.description || categoryCopy[category.slug] || "Browse this category."}</p></div><span className="tfh-category-arrow" aria-hidden="true">↗</span></div>
-          </Link>;
-        })}
-      </div>
-    </section>
-
-    <section className="tfh-story-band">
-      <div className="tfh-story-image">{fishImage ? <img src={fishImage} alt="A selection from the frozen food range" loading="lazy"/> : null}</div>
-      <div className="tfh-story-copy"><p className="tfh-kicker">WELCOME TO THE FARM HOUSE</p><h2>Good food. Thoughtfully <span>handled.</span></h2><p>We make it easier to stock your kitchen with quality frozen proteins and helpful service. Explore the range, choose the products you need and place your order with confidence.</p><Link className="tfh-text-link" href="/about">Get to know us</Link></div>
-    </section>
-
-    <section className="tfh-section tfh-how-section">
-      <div className="tfh-section-heading tfh-section-heading-centered"><div><p className="tfh-kicker">A SIMPLE ORDERING EXPERIENCE</p><h2>From selection to <span>delivery.</span></h2></div><p>Clear steps to help you order with confidence.</p></div>
-      <div className="tfh-steps-grid">{steps.map((step) => <article className="tfh-step-card" key={step.number}><span className="tfh-step-number">{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}</div>
-      <p className="tfh-delivery-note">Delivery is currently available within Abuja, Nigeria. Delivery charges are separate from product payment.</p>
-    </section>
-
-    <section className="tfh-contact-band" id="contact"><div><p className="tfh-kicker">WE ARE HERE TO HELP</p><h2>Ready to stock your kitchen?</h2><p>Speak with our team about products, orders and delivery.</p></div><a className="tfh-button tfh-button-light" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Chat with us on WhatsApp</a></section>
-
-    <footer className="tfh-footer">
-      <div className="tfh-footer-main"><div><Brand footer/><p>Fresh. Frozen. Trusted.</p></div><div><strong>Visit us</strong><p>Back of NYSC, Kubwa,<br/>before Golden Gate, Abuja, Nigeria.</p></div><div><strong>Call or WhatsApp</strong><p><a href="tel:+2348128507293">0812 850 7293</a><br/><a href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Message our team</a></p></div><div><strong>Opening hours</strong><p>Every day<br/>9:00am – 8:00pm</p></div><div><strong>Follow TFH</strong><StoreSocialLinks compact/></div></div>
-      <div className="tfh-footer-bottom"><span>© {new Date().getFullYear()} The Farm House Frozen Food.</span><span>Fresh. Frozen. Trusted.</span></div>
-    </footer>
+    <section className="benefits"><div><span className="benefit-icon">❄</span><p><b>Quality frozen foods</b><small>Selected with care</small></p></div><div><span className="benefit-icon">📍</span><p><b>Abuja-wide delivery</b><small>We bring it to your door</small></p></div><div><span className="benefit-icon">♡</span><p><b>Friendly service</b><small>Here to make it easy</small></p></div></section>
+    <section className="section shop-section" id="shop"><div className="section-heading"><div><p className="eyebrow">SHOP THE RANGE</p><h2>Find something <em>delicious.</em></h2></div><p>Explore our frozen food categories and browse the available products, pack sizes and prices.</p></div><div className="category-grid">{storefrontCategories.map(category => <a className="category-card" key={category.name} href={`/shop/${category.name.toLowerCase().replaceAll(" ", "-")}`} aria-label={`Browse ${category.name}`}><div className="category-art"><img src={category.image} alt={`${category.name} category`} loading="lazy" decoding="async" /></div><div className="category-info"><div><h3>{category.name}</h3><p>{category.note}</p></div><span className="category-arrow">↗</span></div></a>)}</div></section>
+    <section className="about-band"><div className="about-emblem">TFH<span>❄</span></div><div><p className="eyebrow">WELCOME TO THE FARM HOUSE</p><h2>Good food. Thoughtfully <em>handled.</em></h2><p>We bring together quality frozen proteins and helpful service to make stocking your kitchen easier. From chicken and turkey to fish, seafood and more, we are here for your everyday cooking needs.</p><Link className="text-link" href="/about">Discover our story and customer reviews →</Link></div></section>
+    <section className="section delivery-section" id="delivery"><div className="section-heading centered"><div><p className="eyebrow">SIMPLE FROM START TO DOOR</p><h2>How ordering <em>works.</em></h2></div><p>Clear steps, so you know what to expect with every order.</p></div><div className="steps-grid">{steps.map(([number,title,description]) => <article className="step-card" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div><p className="delivery-note">Delivery is currently available within Abuja, Nigeria. Delivery charges are separate from product payment.</p></section>
+    <section className="contact-band" id="contact"><div><p className="eyebrow">LET'S GET YOUR KITCHEN STOCKED</p><h2>Need a hand with your order?</h2><p>Talk to us on WhatsApp or visit us in Kubwa, Abuja.</p></div><a className="button button-light" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Chat on WhatsApp <span>↗</span></a></section>
+    <footer className="site-footer" id="find-us"><div className="footer-top"><Brand footer /><p>Fresh. Frozen. Trusted.</p></div><div className="footer-details"><div><b>Find us</b><p>Back of NYSC, Kubwa,<br/>before Golden Gate, Abuja, Nigeria.</p></div><div><b>Call or WhatsApp</b><p><a href="tel:+2348128507293">0812 850 7293</a><br/><a href="https://wa.link/d265yg">Chat with us</a></p></div><div><b>Opening hours</b><p>Every day · 9:00am – 8:00pm</p></div><div><b>Follow TFH</b><StoreSocialLinks compact /></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} The Farm House Frozen Food.</span><span>Fresh. Frozen. Trusted.</span></div></footer>
   </main>;
 }
