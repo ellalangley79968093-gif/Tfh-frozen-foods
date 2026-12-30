@@ -365,3 +365,92 @@ body{background:linear-gradient(135deg,#f8fcff,#eaf6fc 48%,#f7fbff);color:#16394
 .product-quantity-control button:hover,.product-quantity-control button:focus-visible{background:#d9f1fc;border-color:#168fc3;outline:2px solid transparent}
 .product-quantity-control output{min-width:28px;text-align:center;color:#16394e;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 @media(max-width:680px){.product-order.product-add-button{font-size:10px;min-height:38px;padding:8px}.product-quantity-control{gap:12px}.product-quantity-control button{width:32px;height:30px}}
+
+
+/* TFH brand palette update — preserve the existing layout and interactions. */
+:root{
+  --ice:#35569F;
+  --ice-light:#A3BDF5;
+  --cyan:#35569F;
+  --white:#00174A;
+  --navy:#f7f9ff;
+  --navy-2:#eef2fc;
+  --panel:#ffffff;
+  --panel-2:#f3f6ff;
+  --ink:#00174A;
+  --muted:#64769b;
+  --line:#d8e1f5;
+  --glow:rgba(53,86,159,.18);
+}
+body{background:linear-gradient(135deg,#fbfcff,#eef2fc 48%,#f8faff);color:#00174A}
+.announcement{background:linear-gradient(90deg,#eef2fc,#fff,#eef2fc);color:#35569F;border-color:#d8e1f5}
+.site-header{background:rgba(255,255,255,.96);border-color:#d8e1f5}
+.brand-mark{border-color:#35569F;color:#35569F;background:linear-gradient(145deg,#fff,#eef2fc)}
+.brand-copy{color:#00174A}.brand-copy small{color:#35569F}
+.desktop-nav>a,.nav-shop>summary{background:linear-gradient(180deg,#fff,#f1f4fc);border-color:#d8e1f5;color:#00174A}
+.desktop-nav>a:hover,.nav-shop summary:hover,.text-link:hover{color:#00174A;background:#e8edfa;border-color:#35569F}
+.nav-shop summary span,.eyebrow,.eyebrow span,.text-link{color:#35569F}
+.header-cta,.button-primary{background:#35569F!important;border-color:#35569F!important;color:#fff!important;box-shadow:0 8px 22px rgba(53,86,159,.2)}
+.header-cta:hover,.button-primary:hover{background:#00174A!important;border-color:#00174A!important;color:#fff!important}
+.hero{background:radial-gradient(ellipse at 78% 45%,rgba(163,189,245,.42),transparent 42%),linear-gradient(120deg,#fbfcff,#eef2fc 60%,#f8faff)}
+.hero h1,.section-heading h2,.about-band h2,.contact-band h2{color:#00174A}
+.hero h1 em,h2 em{color:#35569F}
+.hero-description,.section-heading>p,.trust-row{color:#64769b}
+.art-circle-one{background:radial-gradient(circle,#e1e9fb,#cbd8f5 65%,#f1f4fc);box-shadow:0 18px 55px rgba(53,86,159,.18)}
+.art-circle-two{border-color:rgba(53,86,159,.4)}
+.food-card{background:linear-gradient(145deg,#fff,#eef2fc);border-color:#cbd8f5}
+.food-card-main b,.hero-brand-lockup b{color:#00174A}
+.food-card-main small,.hero-brand-lockup small{color:#35569F}
+.orbit-food{border-color:#cbd8f5}
+.fresh-stamp{border-color:#35569F;color:#35569F}.fresh-stamp span{color:#35569F}
+.benefits{background:linear-gradient(100deg,#fff,#f3f6ff,#fff);border-color:#d8e1f5}
+.benefit-icon{background:#eef2fc;border-color:#cbd8f5;color:#35569F}
+.benefits b{color:#00174A}.benefits small{color:#64769b}
+.section{background:transparent}
+.category-card,.product-card{background:linear-gradient(145deg,#fff,#f3f6ff);border-color:#d8e1f5}
+.category-card:hover,.product-card:hover{border-color:#35569F;box-shadow:0 14px 34px rgba(53,86,159,.13)}
+.category-art{background:radial-gradient(ellipse at center,#fff,#eef2fc 62%,#dfe7f9)}
+.category-info h3,.product-details h2{color:#00174A}
+.category-info p,.product-pack{color:#64769b}
+.category-arrow{border-color:#cbd8f5;color:#35569F}
+.about-band{background:radial-gradient(ellipse at 85% 25%,rgba(163,189,245,.35),transparent 42%),linear-gradient(110deg,#e9eefb,#fbfcff);border-color:#d8e1f5}
+.about-emblem{color:#35569F;border-color:#35569F}
+.about-band div:last-child>p:last-child,.about-band>div>p:not(.eyebrow){color:#64769b}
+.delivery-section{background:linear-gradient(180deg,#f5f7fd,#eef2fc)}
+.step-card{background:linear-gradient(145deg,#fff,#f1f4fc);border-color:#d8e1f5}
+.step-card h3{color:#00174A}.step-card p{color:#64769b}
+.contact-band,.tfh-about-social{background:linear-gradient(110deg,#e7edfb,#dce5fa);border-color:#cbd8f5}
+.contact-band h2{color:#00174A}.contact-band p{color:#64769b}
+.button-light{background:#35569F;color:#fff;border-color:#35569F}
+.site-footer{background:linear-gradient(130deg,#fff,#eef2fc);border-color:#d8e1f5;color:#00174A}
+.footer-top>p,.footer-details b,.footer-details a:hover{color:#35569F}
+.footer-details p,.footer-bottom{color:#64769b}
+.category-page,.category-page-hero,.catalogue-heading{background:radial-gradient(ellipse at 50% 30%,rgba(163,189,245,.35),transparent 58%),linear-gradient(120deg,#fbfcff,#eef2fc);border-color:#d8e1f5}
+.category-page-hero h1,.catalogue-heading h1{color:#00174A}
+.category-page-hero>p:not(.eyebrow),.catalogue-heading>p:last-child{color:#64769b}
+.category-page-hero .catalogue-notice{background:#fff;border-color:#d8e1f5;color:#64769b}
+.product-visual{background:linear-gradient(145deg,#f8faff,#e7edfb);color:#00174A}
+.product-price,.product-order,.price-note strong,.category-switcher>span{color:#35569F}
+.product-order.product-add-button{background:#35569F!important;border-color:#35569F!important;color:#fff!important}
+.product-order.product-add-button:hover{background:#00174A!important;border-color:#00174A!important}
+.price-note{background:#fff;border-color:#d8e1f5;border-left-color:#35569F}
+.price-note p{color:#64769b}
+.category-switcher{background:#f0f3fc;border-color:#d8e1f5}
+.category-switcher a{background:#fff;border-color:#d8e1f5;color:#00174A}
+.category-switcher a:hover{border-color:#35569F;color:#35569F}
+.cart-lines,.cart-summary,.cart-empty,.checkout-form,.tfh-about-facts>div,.tfh-review-card,.tfh-no-reviews,.tfh-review-form{background:#fff;border-color:#d8e1f5;color:#00174A}
+.cart-summary p,.cart-line-info small,.checkout-hint,.checkout-form label,.tfh-about-facts p,.tfh-review-card p{color:#64769b}
+.cart-summary p b,.cart-summary .cart-total,.tfh-about-hero h1,.tfh-about-story h2,.tfh-reviews-heading h2,.tfh-about-social h2{color:#00174A}
+.checkout-form input,.checkout-form textarea,.tfh-review-form input,.tfh-review-form select,.tfh-review-form textarea{background:#f8faff;border-color:#d8e1f5;color:#00174A}
+.tfh-social-links a{background:#fff;border-color:#d8e1f5;color:#00174A}
+.tfh-social-links a span,.tfh-social-links a small,.tfh-about-facts b,.tfh-review-card b{color:#35569F}
+.tfh-whatsapp-float{background:linear-gradient(135deg,#35569F,#00174A);box-shadow:0 12px 34px rgba(0,23,74,.25)}
+.tfh-whatsapp-headset{color:#35569F}
+.hero-brand-mark{border-color:#35569F;color:#35569F;background:linear-gradient(145deg,#fff,#eef2fc);box-shadow:0 9px 22px rgba(53,86,159,.18)}
+.hero-frozen-backdrop{color:rgba(53,86,159,.18);text-shadow:0 8px 28px rgba(53,86,159,.12)}
+.hero-orbit-ring{border-color:rgba(53,86,159,.25)}
+.hero-orbit-ring:after{background:#A3BDF5;box-shadow:0 0 9px rgba(53,86,159,.45)}
+.product-quantity-control button{border-color:#cbd8f5;background:#eef2fc;color:#35569F}
+.product-quantity-control button:hover{background:#e1e9fb;border-color:#35569F}
+.product-quantity-control output{color:#00174A}
+::selection{background:#A3BDF5;color:#00174A}
