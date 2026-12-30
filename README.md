@@ -4,6 +4,9 @@
 
 A mobile-friendly e-commerce website for The Farm House Frozen Food in Kubwa, Abuja, Nigeria.
 
+## Storefront refresh
+The refreshed responsive customer storefront is ready for production deployment. It includes the photographic homepage, category-led shopping experience, updated About and contact sections, and refined cart and checkout layouts. The TFH navy, ice-blue and white brand palette is retained.
+
 ## Business details
 - Address: Back of NYSC, Kubwa, before Golden Gate, Abuja, Nigeria
 - Phone / WhatsApp: 0812 850 7293
