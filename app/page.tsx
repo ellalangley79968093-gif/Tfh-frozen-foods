@@ -55,8 +55,8 @@ export default async function Home() {
     if (productWithGallery) return extraImages.find((photo) => photo.product_id === productWithGallery.id)?.image_url || stockImages[slug] || null;
     return stockImages[slug] || null;
   };
-  const chickenCategory = categories.find((category) => category.slug === "chicken");
-  const heroImage = chickenCategory ? imageForCategory(chickenCategory.id, chickenCategory.slug) : null;
+  // Use a clear food photograph for the editorial hero rather than a catalogue logo or placeholder.
+  const heroImage = "https://images.pexels.com/photos/7140318/pexels-photo-7140318.jpeg?auto=compress&dpr=1&h=750&w=1260";
   const fishCategory = categories.find((category) => category.slug === "fish");
   const fishImage = fishCategory ? imageForCategory(fishCategory.id, fishCategory.slug) : null;
   const turkeyCategory = categories.find((category) => category.slug === "turkey");
