@@ -78,22 +78,26 @@ export default async function Home() {
       </div>
     </header>
 
-    <section className="tfh-hero">
-      <div className="tfh-hero-copy">
-        <p className="tfh-kicker">THE FARM HOUSE FROZEN FOOD</p>
-        <h1>Quality frozen food for <span>everyday living.</span></h1>
-        <p className="tfh-hero-description">Shop carefully selected chicken, turkey, fish, seafood and more. Good food choices, a straightforward order and helpful service from start to delivery.</p>
+    <section className="tfh-hero tfh-editorial-hero">
+      <div className="tfh-hero-copy tfh-editorial-copy">
+        <p className="tfh-kicker">THE FARM HOUSE · ABUJA</p>
+        <p className="tfh-hero-index">QUALITY FROZEN FOOD, THOUGHTFULLY SOURCED</p>
+        <h1>Make room for <em>good food.</em></h1>
+        <p className="tfh-hero-description">From everyday family favourites to something special for the table, find quality frozen chicken, turkey, fish, seafood and more — selected with care and delivered across Abuja.</p>
         <div className="tfh-hero-actions">
-          <Link className="tfh-button tfh-button-primary" href="#shop">Explore the range</Link>
-          <a className="tfh-text-link" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Speak with our team</a>
+          <Link className="tfh-button tfh-button-primary" href="#shop">Explore the collection <span aria-hidden="true">↗</span></Link>
+          <a className="tfh-text-link" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Talk to our team</a>
         </div>
-        <div className="tfh-trust-line"><span><Icon name="check" size={15}/> Quality products</span><span><Icon name="check" size={15}/> Carefully handled</span><span><Icon name="check" size={15}/> Abuja delivery</span></div>
+        <div className="tfh-trust-line"><span><Icon name="check" size={15}/> Carefully handled</span><span><Icon name="check" size={15}/> Quality selection</span><span><Icon name="check" size={15}/> Abuja delivery</span></div>
       </div>
-      <div className="tfh-hero-visual">
-        {heroImage ? <img className="tfh-hero-main-image" src={heroImage} alt="Chicken products available from The Farm House Frozen Food" fetchPriority="high"/> : <div className="tfh-hero-image-pending">Product photography will appear here</div>}
-        <div className="tfh-hero-caption"><span>THE FARM HOUSE</span><strong>Quality you can count on.</strong></div>
-        {fishImage && <div className="tfh-hero-secondary tfh-hero-fish"><img src={fishImage} alt="Fish selection" loading="lazy"/></div>}
-        {turkeyImage && <div className="tfh-hero-secondary tfh-hero-turkey"><img src={turkeyImage} alt="Turkey selection" loading="lazy"/></div>}
+      <div className="tfh-hero-visual tfh-editorial-visual">
+        <div className="tfh-hero-photo-frame">
+          {heroImage ? <img className="tfh-hero-main-image" src={heroImage} alt="A selection of quality frozen food from The Farm House" fetchPriority="high"/> : <div className="tfh-hero-image-pending">Quality frozen food from The Farm House</div>}
+          <span className="tfh-photo-index">01 / THE FARM HOUSE EDIT</span>
+        </div>
+        {fishImage && <div className="tfh-hero-secondary tfh-hero-fish"><img src={fishImage} alt="Fish selection from The Farm House" loading="lazy"/></div>}
+        {turkeyImage && <div className="tfh-hero-secondary tfh-hero-turkey"><img src={turkeyImage} alt="Turkey selection from The Farm House" loading="lazy"/></div>}
+        <div className="tfh-hero-caption"><span>FRESH. FROZEN. TRUSTED.</span><strong>Good food starts here.</strong></div>
       </div>
     </section>
 
@@ -104,7 +108,7 @@ export default async function Home() {
     </section>
 
     <section className="tfh-section tfh-shop-section" id="shop">
-      <div className="tfh-section-heading"><div><p className="tfh-kicker">SHOP BY CATEGORY</p><h2>Find what your kitchen <span>needs.</span></h2></div><p>Browse our product range and find the frozen food essentials you are looking for.</p></div>
+      <div className="tfh-section-heading"><div><p className="tfh-kicker">SHOP BY CATEGORY</p><h2>A better kind of <span>everyday.</span></h2></div><p>Thoughtfully selected essentials for the meals, moments and people that matter.</p></div>
       <div className="tfh-category-grid">
         {categories.map((category) => {
           const image = imageForCategory(category.id, category.slug);
@@ -120,7 +124,7 @@ export default async function Home() {
 
     <section className="tfh-story-band">
       <div className="tfh-story-image">{fishImage ? <img src={fishImage} alt="A selection from the frozen food range" loading="lazy"/> : null}</div>
-      <div className="tfh-story-copy"><p className="tfh-kicker">WELCOME TO THE FARM HOUSE</p><h2>Good food. Thoughtfully <span>handled.</span></h2><p>We make it easier to stock your kitchen with quality frozen proteins and helpful service. Explore the range, choose the products you need and place your order with confidence.</p><Link className="tfh-text-link" href="/about">Get to know us</Link></div>
+      <div className="tfh-story-copy"><p className="tfh-kicker">WELCOME TO THE FARM HOUSE</p><h2>Quality you can feel good <span>about.</span></h2><p>We make it easier to stock your kitchen with quality frozen proteins and helpful service. Explore the range, choose the products you need and place your order with confidence.</p><Link className="tfh-text-link" href="/about">Get to know us</Link></div>
     </section>
 
     <section className="tfh-section tfh-how-section">
