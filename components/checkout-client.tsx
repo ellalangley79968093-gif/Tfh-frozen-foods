@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import {useState} from "react";
-import {createSupabaseBrowserClient} from "../../lib/supabase/client";
-import {useCart} from "../../components/cart-context";
+import {createSupabaseBrowserClient} from "../lib/supabase/client";
+import {useCart} from "./cart-context";
 const supabase=createSupabaseBrowserClient();
 const money=(n:number)=>"₦"+n.toLocaleString("en-NG");
 export default function CheckoutPage(){
