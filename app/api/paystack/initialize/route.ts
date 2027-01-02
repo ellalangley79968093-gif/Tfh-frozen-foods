@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { createSupabaseAdminClient } from "../../../../lib/paystack/server";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  let paymentRecordId: string | null = null;
   try {
     const body = await request.json();
     const orderId = String(body.orderId || "");
@@ -21,9 +23,18 @@ export async function POST(request: Request) {
     if (order.payment_status === "verified") return NextResponse.json({ error: "This order has already been paid." }, { status: 409 });
     if (!order.customer_email) return NextResponse.json({ error: "A valid email address is required for Paystack checkout." }, { status: 400 });
 
-    const amountKobo = Math.round(Number(order.product_subtotal_ngn) * 100);
+    const amountNgn = Number(order.product_subtotal_ngn);
+    const amountKobo = Math.round(amountNgn * 100);
     if (!Number.isSafeInteger(amountKobo) || amountKobo < 100) return NextResponse.json({ error: "The order amount is invalid." }, { status: 400 });
-    const reference = "TFH-" + crypto.randomUUID();
+
+    const reference = "TFH-" + randomUUID();
+    const { data: record, error: recordError } = await db.from("payment_records").insert({
+      order_id: order.id, provider: "paystack", provider_reference: reference,
+      amount_ngn: amountNgn, currency: "NGN", status: "pending"
+    }).select("id").single();
+    if (recordError) throw recordError;
+    paymentRecordId = record.id;
+
     const origin = new URL(request.url).origin;
     const paystackResponse = await fetch("https://api.paystack.co/transaction/initialize", {
       method: "POST",
@@ -37,13 +48,9 @@ export async function POST(request: Request) {
     });
     const paystack = await paystackResponse.json();
     if (!paystackResponse.ok || !paystack.status || !paystack.data?.authorization_url) {
+      await db.from("payment_records").update({ status: "failed", gateway_response: String(paystack.message || "Initialization failed") }).eq("id", paymentRecordId);
       throw new Error(paystack.message || "Paystack could not start the payment.");
     }
-    const { error: recordError } = await db.from("payment_records").insert({
-      order_id: order.id, provider: "paystack", provider_reference: reference,
-      amount_ngn: Number(order.product_subtotal_ngn), currency: "NGN", status: "pending"
-    });
-    if (recordError) throw recordError;
     return NextResponse.json({ authorizationUrl: paystack.data.authorization_url });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to start payment.";
