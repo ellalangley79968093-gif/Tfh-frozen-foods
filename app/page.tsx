@@ -44,7 +44,7 @@ export default async function Home() {
         </div></details>
         <Link href="/about">About us</Link><a href="#contact">Contact us</a><a href="#find-us">Find us</a>
       </nav>
-      <a className="header-cta" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Order on WhatsApp <span>↗</span></a>
+      <a className="header-cta" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Order on WhatsApp</a>
     </header>
     <section className="hero">
       <div className="hero-copy"><p className="eyebrow">FRESH. FROZEN. TRUSTED.</p><h1>Good food starts with <em>good choices.</em></h1><p className="hero-description">Quality frozen proteins for the meals you love. Shop with confidence from The Farm House Frozen Food.</p><div className="hero-actions"><a className="button button-primary" href="#shop">Explore our range <span>→</span></a><a className="text-link" href="https://wa.link/d265yg" target="_blank" rel="noreferrer">Chat with us <span>↗</span></a></div><div className="trust-row"><span>✓ Carefully handled</span><span>✓ Quality products</span><span>✓ Abuja delivery</span></div></div>
