@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {useCart} from "../../components/cart-context";
 
 export default function OrderReceivedPage(){
  const cart=useCart();
+ const clearCartRef=useRef(cart.clear);
+ clearCartRef.current=cart.clear;
  const [status,setStatus]=useState<"checking"|"verified"|"pending"|"error">("checking");
  const [message,setMessage]=useState("Checking your payment securely with Paystack…");
  const [order,setOrder]=useState("");
@@ -16,10 +18,10 @@ export default function OrderReceivedPage(){
   let active=true;
   fetch("/api/paystack/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference})})
    .then(async response=>{const result=await response.json();if(!response.ok&&response.status!==202)throw new Error(result.error||"Payment verification failed.");return result;})
-   .then(result=>{if(!active)return;if(result.verified){setStatus("verified");setMessage("Your payment has been confirmed. Your order is now marked as paid.");cart.clear();}else{setStatus("pending");setMessage("Paystack has not confirmed a successful payment yet. Please do not treat this order as paid.");}})
+   .then(result=>{if(!active)return;if(result.verified){setStatus("verified");setMessage("Your payment has been confirmed. Your order is now marked as paid.");clearCartRef.current();}else{setStatus("pending");setMessage("Paystack has not confirmed a successful payment yet. Please do not treat this order as paid.");}})
    .catch(error=>{if(!active)return;setStatus("error");setMessage(error instanceof Error?error.message:"We could not verify this payment. Please contact TFH with your order reference.");});
   return ()=>{active=false;};
- },[cart]);
+ },[]);
  return <main className="category-page">
   <header className="site-header"><Link className="brand" href="/"><span className="brand-mark">TFH</span><span className="brand-copy"><strong>THE FARM HOUSE</strong><small>FROZEN FOOD</small></span></Link></header>
   <section className="catalogue-heading">
